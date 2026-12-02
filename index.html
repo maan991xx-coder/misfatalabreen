@@ -421,6 +421,19 @@ html.lb-open{overflow:hidden}
 @keyframes cuePress{0%,100%{transform:none}35%{transform:translateY(2px) scale(.97)}55%{transform:none}}
 @media (prefers-reduced-motion:reduce){.stage .cue,.stage .cue .ar{animation:none}}
 
+/* contact: email + instagram, activities operator, footer links */
+.vcard .ig{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.vcard .ig small{color:var(--field-muted);font-size:13px}
+.vcard .ig a{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;text-decoration:none;color:inherit;padding:8px 12px;border-radius:var(--r-sm);background:var(--chip)}
+.vcard .ig a:hover b{text-decoration:underline}
+.vcard .ig b{font-size:var(--s-sm);direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.acts-note p+p{margin-top:12px;color:var(--ink)}
+.acts-note .tour{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.acts-note .tour b{font-size:var(--s-body);color:var(--ink)}
+.acts-note .copy{border-radius:var(--r-sm)}
+.flinks{margin:10px 0 0;text-align:center;font-size:var(--s-sm);color:var(--muted);overflow-wrap:anywhere}
+.flinks a{color:inherit}
+
 </style>
 
 <div dir="rtl" lang="ar" id="site">
@@ -516,7 +529,11 @@ html.lb-open{overflow:hidden}
   <div class="pad wide">
     <div class="sec-h"><h2 class="rv" data-en="Things to do around Misfat">الأنشطة حول المسفاة</h2><p class="rv" style="--d:80ms" data-en="From the inn's door to the mountain tops, in six stops. Ask us about any of them on WhatsApp.">من باب النزل إلى قمم الجبال، في ست محطات. اسألنا عن أي نشاط على واتساب.</p></div>
     <div class="trail" id="trail"><svg class="prints" id="trailSvg" aria-hidden="true"></svg><ol class="road" id="road"></ol></div>
-    <p class="acts-note" data-en="Prices are per group up to 8 unless stated, set by the activity guides. Bring water, sturdy shoes and suitable clothes.">الأسعار للمجموعة حتى 8 أشخاص إلا إذا ذُكر غير كذا، وتحددها جهة تنظيم الأنشطة. خذ معك ماي وحذاء قوي ولبس مناسب.</p>
+    <div class="acts-note">
+      <p data-en="Prices are per group up to 8 unless stated, set by the activity guides. Bring water, sturdy shoes and suitable clothes.">الأسعار للمجموعة حتى 8 أشخاص إلا إذا ذُكر غير كذا، وتحددها جهة تنظيم الأنشطة. خذ معك ماي وحذاء قوي ولبس مناسب.</p>
+      <p data-en="For tours and activities in Misfat and around it, contact Canyon Adventures &amp; Tours:">للجولات والأنشطة في المسفاة وما حولها، تواصل مع <bdi dir="ltr">Canyon Adventures &amp; Tours</bdi>:</p>
+      <div class="tour"><b class="num" dir="ltr">+968 9655 7455</b><button class="copy" type="button" data-copy="+96896557455" data-en="Copy">نسخ</button><a class="btn sm" href="https://wa.me/96896557455" target="_blank" rel="noopener" data-en="WhatsApp them">واتساب</a><a class="btn sm dark" href="https://www.canyonadventurestours.com" target="_blank" rel="noopener" dir="ltr">canyonadventurestours.com</a></div>
+    </div>
   </div>
 </section>
 
@@ -563,14 +580,23 @@ html.lb-open{overflow:hidden}
         <address style="font-style:normal" data-en="Misfat Al Abriyeen, Al Hamra, Ad Dakhiliyah, Oman">مسفاة العبريين، ولاية الحمراء، محافظة الداخلية</address>
         <div class="ph"><span><small data-en="WhatsApp and booking">واتساب والحجز</small><b class="num" dir="ltr">+968 9110 4466</b></span><button class="copy" type="button" data-copy="+96891104466" data-en="Copy">نسخ</button></div>
         <div class="ph"><span><small data-en="Phone calls">اتصال</small><b class="num" dir="ltr">+968 9422 4929</b></span><button class="copy" type="button" data-copy="+96894224929" data-en="Copy">نسخ</button></div>
-        <div class="acts"><a class="btn sm" id="waVisit" href="#" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a><a class="btn sm dark" href="https://www.google.com/maps/search/?api=1&amp;query=Misfat+Al+Abriyeen" target="_blank" rel="noopener" data-en="Open in Google Maps">افتح في خرائط جوجل</a></div>
+        <div class="ph"><span><small data-en="Email">البريد</small><b dir="ltr">misfah.inn@gmail.com</b></span><button class="copy" type="button" data-copy="misfah.inn@gmail.com" data-en="Copy">نسخ</button></div>
+        <div class="ig"><small data-en="Instagram">إنستغرام</small>
+          <a href="https://instagram.com/misfah_hospitalty_inn" target="_blank" rel="noopener"><span data-en="The inn">النزل</span> <b dir="ltr">@misfah_hospitalty_inn</b></a>
+          <a href="https://instagram.com/misfah_traditional_Gallery" target="_blank" rel="noopener"><span data-en="Traditional gallery">المعرض التراثي</span> <b dir="ltr">@misfah_traditional_gallery</b></a>
+          <a href="https://instagram.com/alabri1932" target="_blank" rel="noopener"><span data-en="Al Abri">العبري</span> <b dir="ltr">@alabri1932</b></a>
+        </div>
+        <div class="acts"><a class="btn sm" id="waVisit" href="#" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a><a class="btn sm dark" href="https://goo.gl/maps/MQVDSRwd3y7RxVze6" target="_blank" rel="noopener" data-en="Open in Google Maps">افتح في خرائط جوجل</a></div>
       </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="site-foot"><p class="imprint" data-en="© 2026 Al Misfah Hospitality Inn">© 2026 نزل المسفاة للضيافة</p><p class="shufh"><span data-en="All rights reserved by">جميع الحقوق محفوظة لدى</span> <a href="https://www.instagram.com/shufa.om/" target="_blank" rel="noopener"><b data-en="Shufa">شوفة</b> <span dir="ltr">shufa.om</span></a></p></footer>
+<footer class="site-foot">
+  <p class="imprint" data-en="© 2026 Al Misfah Hospitality Inn · Misfat Al Abriyeen, Sultanate of Oman · The stay includes dinner and breakfast">© 2026 نزل المسفاة للضيافة · مسفاة العبريين، سلطنة عُمان · الإقامة تشمل العشاء والإفطار</p>
+  <p class="flinks" dir="ltr"><a href="https://instagram.com/misfah_hospitalty_inn" target="_blank" rel="noopener">Instagram</a> · <a href="https://goo.gl/maps/MQVDSRwd3y7RxVze6" target="_blank" rel="noopener">Google Maps</a> · <a href="https://wa.me/96891104466" target="_blank" rel="noopener">+968 9110 4466</a> · <span>misfah.inn@gmail.com</span></p>
+<p class="shufh"><span data-en="All rights reserved by">جميع الحقوق محفوظة لدى</span> <a href="https://www.instagram.com/shufa.om/" target="_blank" rel="noopener"><b data-en="Shufa">شوفة</b> <span dir="ltr">shufa.om</span></a></p></footer>
 
 <!-- BOOKING SHEET -->
 <dialog class="book" id="book" aria-labelledby="bkTitle">
