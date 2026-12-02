@@ -1,5 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>نزل المسفاة للضيافة</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><title>نزل المسفاة للضيافة</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -582,8 +581,8 @@ html.lb-open{overflow:hidden}
       <div class="party"><span id="bkParty"></span><button type="button" id="bkEdit" aria-expanded="false" aria-controls="bkPed" data-en="Change">تعديل</button></div>
       <div class="ped" id="bkPed" hidden>
         <div class="row2">
-          <div class="fld"><label for="bkIn" data-en="Check-in">الوصول</label><input type="date" id="bkIn"></div>
-          <div class="fld"><label for="bkOut" data-en="Check-out">المغادرة</label><input type="date" id="bkOut"></div>
+          <div class="fld"><label for="bkIn" data-en="Check-in">الوصول</label><input type="date" id="bkIn" lang="en" dir="ltr"></div>
+          <div class="fld"><label for="bkOut" data-en="Check-out">المغادرة</label><input type="date" id="bkOut" lang="en" dir="ltr"></div>
         </div>
         <div class="step"><span data-en="Adults">بالغين</span><div class="c"><button type="button" data-st="a" data-d="-1" aria-label="−">−</button><output class="num" data-o="a">2</output><button type="button" data-st="a" data-d="1" aria-label="+">+</button></div></div>
         <div class="step"><span data-en="Children 5 and over">أطفال من 5 سنوات وفوق</span><div class="c"><button type="button" data-st="k" data-d="-1" aria-label="−">−</button><output class="num" data-o="k">0</output><button type="button" data-st="k" data-d="1" aria-label="+">+</button></div></div>
@@ -623,8 +622,8 @@ html.lb-open{overflow:hidden}
         <div class="step"><span data-en="Children&lt;small&gt;5 and over&lt;/small&gt;">أطفال<small>من 5 سنوات وفوق</small></span><div class="c"><button type="button" data-st="k" data-d="-1" aria-label="−">−</button><output class="num" data-o="k">0</output><button type="button" data-st="k" data-d="1" aria-label="+">+</button></div></div>
         <div class="step"><span data-en="Little ones&lt;small&gt;under 5, free&lt;/small&gt;">أطفال صغار<small>تحت 5 سنوات، مجانًا</small></span><div class="c"><button type="button" data-st="i" data-d="-1" aria-label="−">−</button><output class="num" data-o="i">0</output><button type="button" data-st="i" data-d="1" aria-label="+">+</button></div></div>
         <div class="row2">
-          <div class="fld"><label for="gIn" data-en="Check-in">الوصول</label><input type="date" id="gIn"></div>
-          <div class="fld"><label for="gOut" data-en="Check-out">المغادرة</label><input type="date" id="gOut"></div>
+          <div class="fld"><label for="gIn" data-en="Check-in">الوصول</label><input type="date" id="gIn" lang="en" dir="ltr"></div>
+          <div class="fld"><label for="gOut" data-en="Check-out">المغادرة</label><input type="date" id="gOut" lang="en" dir="ltr"></div>
         </div>
         <p class="gerr" id="gErr" aria-live="polite"></p>
       </div>
@@ -969,8 +968,8 @@ function quote(r){
   for(var j=0;j<k;j++){var c=base+(j<ex?1:0); var b=Math.min(5,Math.max(3,c)); beds.push(b); night+=r.tiers?r.tiers[b]:r.price}
   return {rooms:k,night:night,total:night*nights(),beds:beds};
 }
-function shortDate(v){return new Date(v+"T00:00").toLocaleDateString(en()?"en-GB":"ar-OM-u-nu-latn",{day:"numeric",month:"short"})}
-function fmtDate(v){return new Date(v+"T00:00").toLocaleDateString(en()?"en-GB":"ar-OM-u-nu-latn",{weekday:"long",day:"numeric",month:"long"})}
+function shortDate(v){return new Date(v+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+function fmtDate(v){return new Date(v+"T00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}
 function partyTxt(){
   var bits=en()?[P.a+(P.a===1?" adult":" adults")]:["بالغين "+P.a];
   if(P.k) bits.push(en()?P.k+(P.k===1?" child":" children"):"أطفال "+P.k);
@@ -1227,5 +1226,4 @@ document.addEventListener("click",function(e){
 reveal(document);
 })();
 </script>
-
 </body></html>
