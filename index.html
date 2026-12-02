@@ -89,8 +89,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .rc{display:flex;flex-direction:column;background:var(--surface);min-width:0}
 .rc .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
-.rc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.rc:hover .ph img{transform:scale(1.05)}
+.rc .gal{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rc .gal::-webkit-scrollbar{display:none}
+.rc .gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;min-width:0}
+.rc .gb{position:absolute;top:50%;width:38px;height:38px;margin-top:-19px;border:0;background:var(--ink);color:var(--bg);font-size:18px;cursor:pointer;opacity:.9;transition:transform .15s}
+.rc .gb:active{transform:scale(.92)}
+.rc .gp{inset-inline-start:8px}.rc .gn{inset-inline-end:8px}
+.rc .gc{direction:ltr;unicode-bidi:isolate;position:absolute;bottom:8px;inset-inline-start:8px;background:var(--ink);color:var(--bg);font-size:var(--s-sm);padding:2px 8px}
 .rc .b{display:flex;flex-direction:column;gap:6px;padding:16px 16px 18px;flex:1}
 .rc h3{font-size:var(--s-md);line-height:1.2}
 .rc .s{color:var(--muted);font-size:var(--s-sm)}
@@ -481,11 +486,11 @@ var $=function(id){return document.getElementById(id)};
 /* ================= CONTENT (placeholders marked) ================= */
 var WA="96890000000";            /* placeholder WhatsApp number */
 var ROOMS=[
-  {id:"dbl",name:"غرفة سرير مزدوج",price:30,img:"double_03",max:2,bed:"سرير مزدوج",desc:"نوافذ خشب منقوشة وسجاد تقليدي."},
-  {id:"sgl",name:"غرفة أسرّة مفردة",price:30,img:"twin_04",max:2,bed:"سريرين مفردين",desc:"جدران طين منحوتة وكوّات مقوّسة."},
-  {id:"fam",name:"غرفة عدة أسرّة",price:45,img:"family_04",max:4,bed:"ثلاثة أسرّة",desc:"للعائلة أو الأصحاب، بنوافذ على الجبال."},
-  {id:"view",name:"غرفة مع إطلالة",price:35,img:"twin_03",max:2,bed:"سريرين",desc:"جدار كامل من النوافذ على الوادي."},
-  {id:"out",name:"غرفة مع جلسة خارجية",price:40,img:"double_02",max:2,bed:"سرير مزدوج",desc:"شرفة بكرسي عماني تطل على القرية."}
+  {id:"dbl",name:"غرفة سرير مزدوج",price:30,img:"dbl",n:4,max:2,bed:"سرير مزدوج",desc:"نوافذ خشب منقوشة وسجاد تقليدي."},
+  {id:"sgl",name:"غرفة أسرّة مفردة",price:30,img:"sgl",n:2,max:2,bed:"سريرين مفردين",desc:"جدران طين منحوتة وكوّات مقوّسة."},
+  {id:"fam",name:"غرفة عدة أسرّة",price:45,img:"fam",n:2,max:4,bed:"ثلاثة أسرّة",desc:"للعائلة أو الأصحاب، بنوافذ على الجبال."},
+  {id:"view",name:"غرفة مع إطلالة",price:35,img:"view",n:3,max:2,bed:"سريرين",desc:"جدار كامل من النوافذ على الوادي."},
+  {id:"out",name:"غرفة مع جلسة خارجية",price:40,img:"out",n:4,max:2,bed:"سرير مزدوج",desc:"شرفة بكرسي عماني تطل على القرية."}
 ];
 var EXTRAS=[
   {id:"dinner",name:"عشاء عماني على السطح",price:6,per:"pp",note:"لكل شخص"},
@@ -548,10 +553,19 @@ size(); onScroll();
 
 /* ================= 2. ROOM CARDS ================= */
 $("cards").innerHTML=ROOMS.map(function(r,i){
-  return '<article class="rc rv" style="--d:'+(i*70)+'ms"><div class="ph"><img src="img/'+r.img+'.jpg" alt="'+r.name+'" loading="lazy" width="1800" height="1200"></div>'+
+  return '<article class="rc rv" style="--d:'+(i*70)+'ms"><div class="ph" data-ui><div class="gal" tabindex="0" aria-label="صور '+r.name+'">'+Array.apply(null,Array(r.n)).map(function(_,j){return '<img src="img/rooms/'+r.img+'_'+(j+1)+'.jpg" alt="'+r.name+'، صورة '+(j+1)+'" loading="lazy" width="1200" height="800">'}).join("")+'</div>'+(r.n>1?'<button type="button" class="gb gp" aria-label="الصورة السابقة">→</button><button type="button" class="gb gn" aria-label="الصورة التالية">←</button><span class="gc">1 / '+r.n+'</span>':'')+'</div>'+
     '<div class="b"><h3>'+r.name+'</h3><p class="s">'+r.bed+'، حتى '+r.max+' ضيوف</p><p class="s">'+r.desc+'</p>'+
     '<div class="f"><div class="pr"><b class="num">'+omr(r.price)+'</b><span>لليلة مع الإفطار</span></div><button class="btn sm" type="button" data-book data-room="'+r.id+'">احجز</button></div></div></article>';
 }).join("");
+[].forEach.call(document.querySelectorAll(".rc .ph"),function(ph){
+  var g=ph.querySelector(".gal"),c=ph.querySelector(".gc"),n=g.children.length;if(n<2)return;
+  function idx(){return Math.round(Math.abs(g.scrollLeft)/g.clientWidth)}
+  function go(d){var i=Math.max(0,Math.min(n-1,idx()+d));g.scrollTo({left:(getComputedStyle(g).direction==="rtl"?-1:1)*i*g.clientWidth,behavior:reduce?"auto":"smooth"})}
+  ph.querySelector(".gn").addEventListener("click",function(e){e.stopPropagation();go(1)});
+  ph.querySelector(".gp").addEventListener("click",function(e){e.stopPropagation();go(-1)});
+  g.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){e.preventDefault();go(1)}if(e.key==="ArrowRight"){e.preventDefault();go(-1)}});
+  g.addEventListener("scroll",function(){c.textContent=(idx()+1)+" / "+n},{passive:true});
+});
 
 /* ================= videos: play only while on screen ================= */
 var vids=[].slice.call(document.querySelectorAll("video.auto"));
