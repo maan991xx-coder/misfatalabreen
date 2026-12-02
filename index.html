@@ -316,7 +316,7 @@ html.lb-open{overflow:hidden}
 .vcard .ph span{min-width:0}
 
 /* descent: facts that rise beside the film */
-.facts{position:absolute;inset-inline-end:var(--m);top:50%;transform:translateY(-50%);z-index:3;width:min(300px,calc(100% - 32px));pointer-events:none}
+.facts{position:absolute;inset-inline-end:var(--m);top:50%;transform:translateY(-50%);z-index:3;width:min(380px,calc(100% - 32px));pointer-events:none}
 .fact{position:absolute;inset-inline:0;top:0;margin:0;padding:14px 16px;border-radius:var(--r);background:rgba(29,18,15,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:var(--s-sm);line-height:1.55;opacity:0;transform:translateY(18px) scale(.94);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .fact.on{opacity:1;transform:none}
 .fact b{display:block;color:var(--sand);font-size:13px;font-weight:700;margin-bottom:4px;letter-spacing:.02em}
@@ -413,6 +413,15 @@ html.lb-open{overflow:hidden}
 .mapbox.walk img{display:block;width:100%;height:auto}
 .mapbox.walk figcaption{padding:10px 16px 14px;font-size:var(--s-sm)}
 
+/* descent: three short lines, set large */
+.fact.big{font-size:clamp(20px,2.3vw,28px);font-weight:700;line-height:1.3;padding:16px 20px}
+/* scroll cue: the arrow presses down, the pill gives a little */
+.stage .cue{display:inline-flex;align-items:center;gap:8px;font-size:var(--s-body);padding:8px 16px;animation:cuePress 1.6s cubic-bezier(.3,.6,.3,1) infinite}
+.stage .cue .ar{display:inline-block;font-style:normal;font-size:1.2em;font-weight:700;animation:cueArrow 1.6s cubic-bezier(.3,.6,.3,1) infinite}
+@keyframes cueArrow{0%,100%{transform:translateY(-2px)}35%{transform:translateY(7px) scaleY(.82)}55%{transform:translateY(3px)}70%{transform:translateY(5px)}}
+@keyframes cuePress{0%,100%{transform:none}35%{transform:translateY(2px) scale(.97)}55%{transform:none}}
+@media (prefers-reduced-motion:reduce){.stage .cue,.stage .cue .ar{animation:none}}
+
 </style>
 
 <div dir="rtl" lang="ar" id="site">
@@ -442,7 +451,7 @@ html.lb-open{overflow:hidden}
     <div class="facts" id="facts" aria-hidden="true"></div>
     <div class="foot pad">
       <h1 data-en="Al Misfah Hospitality Inn">نزل المسفاة للضيافة</h1>
-      <span class="cue" id="cue" data-en="Scroll ↓">مرّر ↓</span>
+      <span class="cue" id="cue"><span data-en="Scroll">مرّر</span> <i class="ar" aria-hidden="true">↓</i></span>
       <a class="btn sm door" id="door" href="#rooms" data-en="Step inside">ادخل النزل</a>
     </div>
   </div>
@@ -656,16 +665,9 @@ var ROOMS=[
   {id:"out",price:50,cap:2,img:"out",n:9,ar:{name:"غرفة مع جلسة خارجية",bed:"سرير مزدوج، حتى ضيفين",desc:"شرفة بكرسي عماني تطل على القرية."},en:{name:"Room with outdoor seating",bed:"Double bed, up to 2 guests",desc:"A balcony with an Omani chair overlooking the village."}}
 ];
 var FACTS=[
-  {ar:["الموقع","مسفاة العبريين قرية جبلية في ولاية الحمراء، على سفوح جبل شمس."],en:["Where","Misfat Al Abriyeen is a mountain village in Al Hamra, on the slopes of Jebel Shams."]},
-  {ar:["الارتفاع","على ارتفاع يقارب ألف متر فوق سطح البحر، والجو فيها ألطف من السهل تحتها."],en:["Altitude","About 1,000 m above sea level, so the air is cooler than the plain below."]},
-  {ar:["الاسم","سُمّيت على قبيلة العبريين اللي سكنتها من زمان."],en:["The name","It is named after the Al Abri tribe, who have lived here for centuries."]},
-  {ar:["البيوت","بُنيت البيوت فوق الصخر عشان تبقى الأرض الخصبة للزراعة، ومتلاصقة على حافة الوادي."],en:["The houses","The houses were built on bare rock to leave the fertile land for farming, packed together on the edge of the wadi."]},
-  {ar:["الأبراج","على أطراف القرية أبراج مراقبة قديمة كانت تحرس المزارع والطريق."],en:["The towers","Old watchtowers on the edge of the village once guarded the farms and the path."]},
-  {ar:["الفلج","الفلج يسقي مزارعها المدرّجة: نخيل وموز وفواكه موسمية."],en:["The falaj","A falaj waters the terraced gardens: date palms, bananas and seasonal fruit."]},
-  {ar:["الماي بالدور","من زمان، ماي الفلج يتوزع بالدور: بظل الشمس في النهار، وبالنجوم في الليل."],en:["Water in turns","For generations, falaj water was shared in turns, timed by the sun's shadow by day and the stars by night."]},
-  {ar:["الأفلاج","نظام الأفلاج في عُمان عمره أكثر من ألف سنة، ومسجّل في قائمة اليونسكو للتراث العالمي."],en:["The aflaj","Oman's falaj system is more than a thousand years old and is on UNESCO's World Heritage List."]},
-  {ar:["الأزقة","أزقتها ضيقة ومظللة، ما تدخلها السيارات."],en:["The lanes","Its lanes are narrow and shaded, and no cars go in."]},
-  {ar:["أول نزل","نزل المسفاة للضيافة أول نزل في مسفاة العبريين: بيت طين قديم صار نزلًا، فيه 28 غرفة ومتحف لحياة أهل القرية زمان."],en:["The first inn","Al Misfah Hospitality Inn was the first inn in Misfat Al Abriyeen: an old mud house turned inn, with 28 rooms and a museum of village life."]}
+  {ar:["","أول نزل في مسفاة العبريين"],en:["","The first inn in Misfat Al Abriyeen"]},
+  {ar:["","1000 متر فوق سطح البحر"],en:["","1,000 m above sea level"]},
+  {ar:["","تعيش حياة العمانيين القدامى"],en:["","Live the life of Omanis of old"]}
 ];
 var ACTS=[
   {ar:["داخل المسفاة","على بعد خطوات من النزل"],en:["In Misfat","A few steps from the inn"],items:[
@@ -760,7 +762,7 @@ target=queue.length;
 pump();
 
 /* facts that rise beside the film */
-function buildFacts(){$("facts").innerHTML=FACTS.map(function(f){var t=tx(f);return '<p class="fact"><b>'+t[0]+'</b>'+t[1]+'</p>'}).join("");factOn=-2}
+function buildFacts(){$("facts").innerHTML=FACTS.map(function(f){var t=tx(f);return '<p class="fact big">'+(t[0]?'<b>'+t[0]+'</b>':'')+t[1]+'</p>'}).join("");factOn=-2}
 var factOn=-2;
 function facts(p){
   var lo=.05, hi=.9, i=(p<lo||p>hi)?-1:Math.min(FACTS.length-1,Math.floor((p-lo)/((hi-lo)/FACTS.length)));
@@ -790,7 +792,8 @@ addEventListener("resize",function(){size();onScroll()});
 size();
 
 /* auto-scroll: once every frame is in, after 15 s without a touch, glide down to the door */
-var AUTO={on:false,done:false,last:Date.now(),t0:0,y0:0,y1:0,dur:0}, IDLE=15000;
+/* auto-scroll is switched off for now (owner, 2 Dec): done:true keeps it idle */
+var AUTO={on:false,done:true,last:Date.now(),t0:0,y0:0,y1:0,dur:0}, IDLE=15000;
 function userAct(){AUTO.last=Date.now(); if(AUTO.on){AUTO.on=false;document.documentElement.style.scrollBehavior=""}}
 ["wheel","touchstart","keydown","mousedown"].forEach(function(ev){addEventListener(ev,userAct,{passive:true})});
 function descentEnd(){return sec.offsetTop+sec.offsetHeight-innerHeight}
