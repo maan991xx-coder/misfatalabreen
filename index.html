@@ -1,0 +1,701 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>بيت فلج المسفاة</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="بيت طين للضيافة في مسفاة العبريين، ولاية الحمراء. غرف تراثية بإطلالة على الواحة، والحجز عبر واتساب.">
+<style>
+@font-face{font-family:"Thmanyah Serif Text";src:url("fonts/thmanyah-serif-text-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Thmanyah Serif Text";src:url("fonts/thmanyah-serif-text-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Thmanyah Serif Text";src:url("fonts/thmanyah-serif-text-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Thmanyah Serif Text";src:url("fonts/thmanyah-serif-text-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+
+/* Direction: "the place carries it". The drone's descent from the sky to the carved door is the first
+   screen, driven by the scroll, with almost no words on it. The rooms follow straight after as cards,
+   then what is included, the house, the village from the air as swipeable cards, prices, and the way in
+   drawn as a blue route on the drone's own top-down view. Dark mud-in-shade ground, plaster fields. */
+:root{
+  --bg:#16130f;          /* mud wall in shade */
+  --surface:#221d17;
+  --ink:#f1f0ed;
+  --muted:#b5afa6;
+  --accent:#b3202c;      /* the crimson of the Sadu cushions on the terrace */
+  --accent-press:#951a24;
+  --accent-ink:#ffffff;
+  --field:#dcdedb;       /* lime plaster in shade, cool */
+  --field-2:#eceeea;
+  --field-ink:#16140f;
+  --field-muted:#4d4a45;
+  --route:#1a73e8;       /* map convention: the route is blue */
+  --scrim:rgba(10,8,6,.62);
+
+  --font:"Thmanyah Serif Text","Noto Naskh Arabic","Times New Roman",Tahoma,serif;
+  --s-sm:15px;
+  --s-body:18px;
+  --s-md:clamp(22px,2.1vw,30px);
+  --s-lg:clamp(38px,5.2vw,78px);
+
+  --m:max(16px,env(safe-area-inset-left,0px));
+  --gap-sec:clamp(110px,13vw,190px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--s-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:700;line-height:1.1;text-wrap:balance}
+img,video,canvas{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wide{max-width:1360px;margin-inline:auto}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-h h2{font-size:var(--s-lg)}
+.sec-h p{max-width:40ch;color:var(--muted)}
+
+/* buttons: one shape for the whole page, square corners */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border:0;border-radius:0;background:var(--accent);color:var(--accent-ink);font-size:var(--s-body);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s}
+.btn:hover{background:var(--accent-press)}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--field-ink);color:var(--field)}
+.btn.dark:hover{background:#000}
+.btn.sm{min-height:42px;padding:8px 16px;font-size:var(--s-sm)}
+.link{font-size:var(--s-sm);text-decoration:none;opacity:.92;transition:opacity .15s}
+.link:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+
+/* ---------- top bar ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--bg)}
+.bar{position:fixed;top:env(safe-area-inset-top,0px);inset-inline:0;z-index:40;transition:background-color .3s}
+.bar .in{display:flex;align-items:center;gap:28px;height:64px}
+.bar.solid{background:var(--bg)}
+.mark{font-weight:700;font-size:var(--s-body);text-decoration:none;white-space:nowrap}
+.bar nav{display:flex;gap:24px;margin-inline-start:auto}
+
+/* ---------- 1. the descent (scroll-driven frames, almost no text) ---------- */
+.descent{position:relative;height:380svh;background:#000}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage canvas,.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .high{position:absolute;inset:0 0 auto 0;height:140px;background:linear-gradient(rgba(10,8,6,.55),transparent);pointer-events:none} /* taste-skill-ignore: scrim under the bar */
+.stage .foot{position:absolute;inset:auto 0 0 0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.stage h1{font-size:var(--s-sm);font-weight:500;padding:6px 10px;background:var(--scrim)}
+.stage .cue{font-size:var(--s-sm);padding:6px 10px;background:var(--scrim);transition:opacity .4s}
+.stage .door{opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .5s,transform .5s,visibility 0s .5s}
+.stage .door.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.loadnote{position:absolute;top:calc(76px + env(safe-area-inset-top,0px));inset-inline-end:var(--m);z-index:3;font-size:var(--s-sm);color:var(--ink);opacity:.8}
+
+/* ---------- 2. rooms as cards, straight after the scroll ---------- */
+.rooms{padding-top:clamp(70px,8vw,120px)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.rc{display:flex;flex-direction:column;background:var(--surface);min-width:0}
+.rc .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
+.rc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.rc:hover .ph img{transform:scale(1.05)}
+.rc .b{display:flex;flex-direction:column;gap:6px;padding:16px 16px 18px;flex:1}
+.rc h3{font-size:var(--s-md);line-height:1.2}
+.rc .s{color:var(--muted);font-size:var(--s-sm)}
+.rc .s:last-of-type{font-size:var(--s-body);color:var(--ink);line-height:1.45}
+.rc .f{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rc .pr b{font-size:var(--s-md)}
+.rc .pr span{display:block;color:var(--muted);font-size:var(--s-sm);line-height:1.2}
+
+/* ---------- 3. included ---------- */
+.incl{margin-top:var(--gap-sec);background:var(--field);color:var(--field-ink);padding-block:clamp(80px,10vw,140px)}
+.incl .grid{display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,5vw,80px);align-items:start}
+.incl h2{font-size:var(--s-lg)}
+.incl .lead{margin-top:18px;max-width:30ch}
+.inc-list{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;align-items:start}
+.inc{display:flex;flex-direction:column;background:var(--field-2);min-width:0}
+.inc img{width:100%;height:auto;min-height:0;flex:none;aspect-ratio:4/3;object-fit:cover}
+.inc .t{padding:16px 18px 20px}
+.inc h3{font-size:var(--s-md)}
+.inc p{margin-top:6px;font-size:var(--s-sm);color:var(--field-muted)}
+.inc.museum{background:var(--field-ink);color:var(--field)}
+.inc.museum p{color:#c9c6bf}
+.inc.museum .art{aspect-ratio:4/3;min-height:0;flex:none;display:grid;place-items:center;background:#2a241d}
+.inc.museum svg{width:62%;height:auto}
+
+/* ---------- 4. showcase: band of unequal panels ---------- */
+.show{padding-top:var(--gap-sec)}
+.band{display:flex;height:68svh;min-height:420px}
+.band figure{position:relative;margin:0;flex:var(--g,2) 1 0;min-width:0;overflow:hidden;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
+.band figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.band figure:hover{flex-grow:6}
+.band figure:hover img{transform:scale(1.03)}
+.band figcaption{position:absolute;inset:auto 0 0 0;padding:34px 16px 12px;font-size:var(--s-sm);background:linear-gradient(transparent,rgba(10,8,6,.72))} /* taste-skill-ignore: scrim */
+
+/* ---------- 5. heritage: full-bleed sticky sequence ---------- */
+.heritage{padding-top:var(--gap-sec)}
+.lede{position:relative;z-index:2;width:min(320px,calc(100% - 32px));margin-inline-start:58%;margin-bottom:-6.5em;font-size:var(--s-sm);line-height:1.6;color:var(--ink);background:var(--bg);padding:14px 16px 16px}
+.lede b{display:block;font-size:var(--s-body)}
+.seq figure{position:sticky;top:0;height:100svh;margin:0;overflow:hidden;background:#000}
+.seq figure img{width:100%;height:100%;object-fit:cover}
+.seq figcaption{position:absolute;inset:auto 0 0 0;padding:60px var(--m) calc(22px + env(safe-area-inset-bottom,0px));font-size:var(--s-body);background:linear-gradient(transparent,rgba(10,8,6,.75))} /* taste-skill-ignore: scrim */
+
+/* ---------- 6. from the air: swipeable cards ---------- */
+.air{padding-top:var(--gap-sec)}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--m);padding-inline:var(--m);padding-bottom:8px;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.ac{flex:0 0 min(860px,84vw);scroll-snap-align:start;margin:0;min-width:0;background:var(--surface)}
+.ac .m{aspect-ratio:16/9;overflow:hidden;background:#000}
+.ac video,.ac img{width:100%;height:100%;object-fit:cover}
+.ac figcaption{display:flex;justify-content:space-between;gap:12px;padding:14px 16px 16px}
+.ac figcaption b{font-size:var(--s-body)}
+.ac figcaption span{color:var(--muted);font-size:var(--s-sm)}
+.rail-nav{display:flex;gap:10px;align-items:center}
+.rail-nav button{width:48px;height:48px;border:0;background:var(--ink);color:var(--bg);font-size:22px;cursor:pointer;transition:transform .15s,opacity .2s}
+.rail-nav button:active{transform:scale(.94)}
+.rail-nav button:disabled{opacity:.3;cursor:default}
+.rail-nav span{color:var(--muted);font-size:var(--s-sm);margin-inline-end:8px}
+.shoot{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.shoot p{max-width:60ch}
+.shoot span{color:var(--muted);font-size:var(--s-sm)}
+
+/* ---------- 7. prices like a menu ---------- */
+.prices{padding-top:var(--gap-sec)}
+.prices .grid{display:grid;grid-template-columns:3fr 1fr 8fr;align-items:start}
+.prices h2{font-size:var(--s-lg)}
+.prices .side img{width:72%;aspect-ratio:4/5;object-fit:cover;margin-top:32px}
+.prices .side p{margin-top:20px;color:var(--muted);font-size:var(--s-sm);max-width:28ch}
+.menu{grid-column:3;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.menu h3{font-size:var(--s-md);font-weight:500;margin:0 0 20px}
+.item{margin-bottom:22px}
+.item .l{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:var(--s-body)}
+.item .d{font-size:var(--s-sm);color:var(--muted);max-width:36ch}
+.prices .go{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.prices .go span{color:var(--muted);font-size:var(--s-sm)}
+
+/* ---------- 8. the way in: map with a blue route ---------- */
+.way{margin-top:var(--gap-sec);background:var(--field);color:var(--field-ink);padding-block:clamp(80px,10vw,140px)}
+.way .sec-h p{color:var(--field-muted)}
+.maps{display:grid;grid-template-columns:1fr;gap:16px}
+.mapbox{position:relative;background:#e3e5e1;overflow:hidden;min-width:0}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox.photo svg{height:100%}
+.mapbox.photo .tag{top:auto;bottom:14px}
+@media (max-width:700px){.mapbox.photo{aspect-ratio:4/5}}
+.mapbox .tag{position:absolute;top:14px;inset-inline-start:14px;background:#fff;color:var(--field-ink);font-size:var(--s-sm);padding:6px 12px}
+.legs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.leg{background:var(--field-2);padding:16px 18px}
+.leg b{display:block;font-size:var(--s-body)}
+.leg span{display:block;color:var(--field-muted);font-size:var(--s-body)}
+.way .info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:stretch}
+.vcard{background:var(--field-2);padding:22px 24px;display:flex;flex-direction:column;gap:4px}
+.vcard h3{font-size:var(--s-md);font-weight:500;margin-bottom:8px}
+.vrow{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:var(--s-sm)}
+.vrow span{color:var(--field-muted)}
+.vcard .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.vcard .ph b{direction:ltr;unicode-bidi:isolate;font-size:var(--s-body)}
+.copy{border:0;background:var(--field-ink);color:var(--field);font-size:var(--s-sm);padding:6px 12px;cursor:pointer}
+.vcard .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+
+/* ---------- 9. footer: back of the postcard ---------- */
+.foot{background:var(--bg);padding:var(--gap-sec) 0 calc(48px + env(safe-area-inset-bottom,0px))}
+.card-back{position:relative;width:min(1180px,calc(100% - 32px));margin-inline:auto;background:var(--field);color:var(--field-ink);padding:64px clamp(22px,5vw,64px) 28px}
+.card-back svg.sc{position:absolute;inset:-23px 0 auto 0;width:100%;height:24px;display:block}
+.cb{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cb h2{font-size:var(--s-md)}
+.cb .msg p{margin-top:14px;max-width:34ch}
+.cb .addr{display:flex;flex-direction:column;gap:12px;font-size:var(--s-body);position:relative;padding-top:8px}
+.cb .addr a{text-decoration:none}
+.cb .addr a:hover{text-decoration:underline}
+.stamp{position:absolute;top:-30px;inset-inline-end:0;width:92px;padding:6px;background:#fff;transform:rotate(3deg)}
+.stamp img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.imprint{margin-top:56px;text-align:center;font-size:var(--s-sm);color:var(--field-muted)}
+
+/* ---------- booking sheet (the live thing) ---------- */
+dialog.book{padding:0;border:0;margin:0;margin-inline-start:auto;height:100%;max-height:100%;width:min(560px,100%);max-width:100%;background:var(--field);color:var(--field-ink);box-shadow:0 0 80px rgba(0,0,0,.5)} /* taste-skill-ignore: dialog floats */
+dialog.book::backdrop{background:rgba(8,6,4,.6)}
+dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheet{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+.bk{display:flex;flex-direction:column;height:100%}
+.bk-h{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top,0px)) 24px 10px}
+.bk-h h2{font-size:var(--s-md)}
+.x{margin-inline-start:auto;min-height:44px;padding:0 16px;font-size:var(--s-sm);border:0;background:var(--field-ink);color:var(--field);cursor:pointer}
+.bk-b{flex:1;overflow-y:auto;padding:8px 24px 24px}
+.lbl{display:block;font-size:var(--s-sm);color:var(--field-muted);margin:18px 0 8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#f4f5f2;cursor:pointer}
+.opt input{accent-color:var(--accent);width:20px;height:20px;flex:none}
+.opt .o{flex:1;min-width:0}
+.opt small{display:block;color:var(--field-muted);font-size:var(--s-sm)}
+.opt b{white-space:nowrap}
+.opt:has(input:checked){background:#fff;outline:2px solid var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:flex;flex-direction:column;background:#f4f5f2;padding:8px 12px;min-width:0}
+.fld label{font-size:var(--s-sm);color:var(--field-muted)}
+.fld input{border:0;background:transparent;font:inherit;color:var(--field-ink);padding:4px 0;min-width:0;width:100%}
+.fld input:focus{outline:none}
+.fld:focus-within{outline:2px solid var(--accent)}
+.step{display:flex;align-items:center;justify-content:space-between;background:#f4f5f2;padding:8px 12px}
+.step .c{display:flex;align-items:center;gap:12px}
+.step button{width:40px;height:40px;border:0;background:var(--field-ink);color:var(--field);font-size:var(--s-body);cursor:pointer}
+.step button:disabled{opacity:.3;cursor:not-allowed}
+.step output{min-width:1.6em;text-align:center;font-weight:700}
+.incl-note{margin-top:14px;font-size:var(--s-sm);color:var(--field-muted)}
+.bk-f{padding:16px 24px calc(16px + env(safe-area-inset-bottom,0px));background:#cfd2ce}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.tot b{font-size:var(--s-md)}
+.tot span{font-size:var(--s-sm);color:var(--field-muted)}
+.bk-f .btn{width:100%;min-height:56px}
+.bk-f .err{color:#9b2412;font-size:var(--s-sm);min-height:1.4em;margin-top:6px}
+
+/* ---------- entrances ---------- */
+.js .rv{opacity:0;transform:translateY(26px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
+
+/* ---------- tablet / phone ---------- */
+@media (max-width:1100px){
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1 * var(--m));padding-inline:var(--m);scroll-padding-inline:var(--m);scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .rc{flex:0 0 min(300px,74vw);scroll-snap-align:start}
+  .incl .grid{grid-template-columns:1fr}
+  .maps{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .bar nav{display:none}
+  .bar .in{justify-content:space-between}
+  .inc-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}
+  .inc{flex:0 0 min(300px,78vw);scroll-snap-align:start}
+  .band{flex-wrap:wrap;height:84svh}
+  .band figure{flex:0 0 auto;height:50%}
+  .band figure:nth-child(1){width:64%}.band figure:nth-child(2){width:36%}
+  .band figure:nth-child(3){width:36%}.band figure:nth-child(4){width:64%}
+  .band figure:hover{flex-grow:0}
+  .lede{margin-inline-start:0;width:72%}
+  .seq figure{height:88svh}
+  .ac{flex-basis:86vw}
+  .ac .m{aspect-ratio:4/5}
+  .prices .grid{display:block}
+  .prices .side img{width:60%}
+  .menu{grid-template-columns:1fr;margin-top:40px}
+  .menu .g + .g{margin-top:24px}
+  .legs{grid-template-columns:1fr}
+  .way .info{grid-template-columns:1fr}
+  .cb{grid-template-columns:1fr;gap:28px}
+  .stamp{width:68px;top:-46px}
+}
+@media (max-width:420px){.row2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+
+<div dir="rtl" lang="ar">
+
+<header class="bar" id="bar">
+  <div class="in pad">
+    <a class="mark" href="#top">بيت فلج المسفاة</a>
+    <nav aria-label="أقسام الصفحة">
+      <a class="link" href="#rooms">الغرف</a>
+      <a class="link" href="#included">مشمول</a>
+      <a class="link" href="#air">من الجو</a>
+      <a class="link" href="#prices">الأسعار</a>
+      <a class="link" href="#way">الطريق</a>
+    </nav>
+    <button class="btn sm" type="button" data-book>احجز</button>
+  </div>
+</header>
+
+<main>
+<!-- 1. THE DESCENT: scroll drives the drone from the sky to the front door -->
+<section class="descent" id="top" aria-label="النزول من السماء إلى باب البيت">
+  <div class="stage" id="stage">
+    <img class="poster" id="poster" src="frames/001.jpg" alt="مسفاة العبريين من الجو: بيوت الطين فوق واحة النخيل">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="high"></div>
+    <p class="loadnote" id="loadnote" aria-live="polite"></p>
+    <div class="foot pad">
+      <h1>بيت فلج المسفاة · مسفاة العبريين</h1>
+      <span class="cue" id="cue">مرّر ↓</span>
+      <a class="btn sm door" id="door" href="#rooms">ادخل البيت</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ROOMS: cards right after the scroll -->
+<section class="rooms" id="rooms">
+  <div class="pad wide">
+    <div class="sec-h"><h2 class="rv">الغرف</h2><p class="rv" style="--d:80ms">خمسة أنواع، كلها بحمام خاص وتكييف، والإفطار وجولة حول المكان مشمولة.</p></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- 3. INCLUDED -->
+<section class="incl" id="included">
+  <div class="pad wide grid">
+    <div>
+      <h2 class="rv">مشمول في إقامتك</h2>
+      <p class="lead rv" style="--d:80ms">ما تدفع عليها زيادة. تجي مع كل ليلة، لكل الضيوف.</p>
+    </div>
+    <div class="inc-list">
+      <article class="inc rv"><img src="img/terrace-view_04.jpg" alt="طاولات الإفطار على السطح تحت سقف من السعف" loading="lazy" width="1800" height="1200"><div class="t"><h3>الإفطار على السطح</h3><p>كل صباح، مع إطلالة على الوادي والنخيل.</p></div></article>
+      <article class="inc rv" style="--d:80ms"><img src="img/aerial.jpg" alt="أزقة المسفاة وبيوتها المتراصة فوق بستان النخيل" loading="lazy" width="1800" height="1350"><div class="t"><h3>جولة حول المكان</h3><p>بين الأزقة والفلج ومدرجات النخيل.</p></div></article>
+      <article class="inc museum rv" style="--d:160ms"><div class="art" aria-hidden="true">
+        <svg viewBox="0 0 200 150"><g fill="none" stroke="#dcdedb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40 130h120"/><path d="M58 130c-8-22-6-46 8-58 4-4 6-8 6-14h24c0 6 2 10 6 14 14 12 16 36 8 58"/><path d="M72 58h24"/><path d="M128 130V70c0-12 8-20 18-20h6"/><path d="M128 84h-10c-6 0-8-6-6-10l4-6"/><path d="M146 50l6-14 6 14"/><circle cx="84" cy="100" r="10"/></g></svg></div>
+        <div class="t"><h3>المتحف</h3><p>مقتنيات وأدوات من حياة أهل المسفاة زمان، داخل البيت.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SHOWCASE: the terraces -->
+<section class="show" id="views">
+  <div class="pad wide sec-h"><h2 class="rv">جلسات على حافة الوادي</h2></div>
+  <div class="band rv" style="--d:100ms">
+    <figure style="--g:5" tabindex="0"><img src="img/terrace-view_01.jpg" alt="جلسة السطح بفرش السدو الأحمر" loading="lazy" width="1800" height="1201"><figcaption>السطح، من الفجر إلى آخر الليل</figcaption></figure>
+    <figure style="--g:2" tabindex="0"><img src="img/view-balcony_05.jpg" alt="شرفة خشبية بكرسي عماني تطل على القرية والجبل" loading="lazy" width="1800" height="1201"><figcaption>شرفة على القرية</figcaption></figure>
+    <figure style="--g:3" tabindex="0"><img src="img/terrace-view_03.jpg" alt="جلسة مظللة بإطلالة واسعة على الجبال" loading="lazy" width="1800" height="1200"><figcaption>الجلسة المظللة</figcaption></figure>
+    <figure style="--g:2" tabindex="0"><img src="img/entrance_02.jpg" alt="مدخل البيت بباب خشبي منقوش ودرج من الحجر" loading="lazy" width="1800" height="1201"><figcaption>المدخل</figcaption></figure>
+  </div>
+</section>
+
+<!-- 5. HERITAGE -->
+<section class="heritage" aria-label="تفاصيل البيت">
+  <p class="lede rv"><b>مبني كما بُنيت المسفاة</b>جدران من الطين والحجر تحفظ البرودة، سقوف من جذوع النخيل، وكوّات في الجدار للدلال والفناجين.</p>
+  <div class="seq">
+    <figure><img src="img/heritage_04.jpg" alt="مجلس تقليدي بمساند السدو الحمراء ونوافذ خشبية" loading="lazy" width="1800" height="1201"><figcaption>المجلس، بفرش السدو</figcaption></figure>
+    <figure><img src="img/details_01.jpg" alt="سقف تقليدي من جذوع النخيل فوق جدران الطين" loading="lazy" width="1800" height="1201"><figcaption>سقف من جذوع النخيل</figcaption></figure>
+    <figure><img src="img/heritage_02.jpg" alt="غرفة بجدران طين بيضاء ورفوف وكوّات فيها فخار" loading="lazy" width="1800" height="1200"><figcaption>كوّات ورفوف في جدار الطين</figcaption></figure>
+  </div>
+</section>
+
+<!-- 6. FROM THE AIR: swipe cards -->
+<section class="air" id="air">
+  <div class="pad wide sec-h">
+    <h2 class="rv">المسفاة من فوق</h2>
+    <div class="rail-nav"><span>اسحب لتشوف أكثر</span><button type="button" id="railPrev" aria-label="اللقطة السابقة">→</button><button type="button" id="railNext" aria-label="اللقطة التالية">←</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="لقطات الدرون">
+    <figure class="ac"><div class="m"><video class="auto" muted loop playsinline preload="none" poster="video/valley.jpg" aria-label="الوادي والقرية فوق الواحة"><source src="video/valley.mp4" type="video/mp4"></video></div><figcaption><b>القرية على سفح الوادي</b><span>جدار الجبل ومدرجات النخيل</span></figcaption></figure>
+    <figure class="ac"><div class="m"><video class="auto" muted loop playsinline preload="none" poster="video/orbit.jpg" aria-label="دوران كامل حول القرية"><source src="video/orbit.mp4" type="video/mp4"></video></div><figcaption><b>دوران كامل حول القرية</b><span>والجبل خلفها</span></figcaption></figure>
+    <figure class="ac"><div class="m"><video class="auto" muted loop playsinline preload="none" poster="video/dive.jpg" aria-label="نزول عمودي فوق البيت"><source src="video/dive.mp4" type="video/mp4"></video></div><figcaption><b>من فوق البيت مباشرة</b><span>نزول عمودي على السطح</span></figcaption></figure>
+    <figure class="ac"><div class="m"><video class="auto" muted loop playsinline preload="none" poster="video/top180.jpg" aria-label="دوران من الأعلى فوق البرج الدائري"><source src="video/top180.mp4" type="video/mp4"></video></div><figcaption><b>البرج الدائري والسطوح</b><span>لقطة من الأعلى</span></figcaption></figure>
+    <figure class="ac"><div class="m"><img src="img/aerial.jpg" alt="بيوت المسفاة المتراصة والبرج الدائري وبستان النخيل" loading="lazy" width="1800" height="1350"></div><figcaption><b>البيوت فوق بستان النخيل</b><span>صورة بالدرون</span></figcaption></figure>
+  </div>
+  <div class="pad wide shoot">
+    <p class="rv">نصوّر رحلتك بنفس الطريقة: جلسة تصوير لكم في البيت والأزقة مع لقطات درون، وتستلمون الصور ومقطع قصير.</p>
+    <button class="btn sm" type="button" data-book data-extra="shoot">أضفها لحجزك</button><span>من 25 ر.ع</span>
+  </div>
+</section>
+
+<!-- 7. PRICES like a menu -->
+<section class="prices" id="prices">
+  <div class="pad wide grid">
+    <div class="side">
+      <h2 class="rv">الأسعار</h2>
+      <img class="rv" src="img/details_02.jpg" alt="كوّة في جدار الطين فيها دلال قهوة نحاسية" loading="lazy" width="1800" height="1200">
+      <p>أسعار تقريبية لليلة الواحدة، تشمل الإفطار والجولة والمتحف. تتغير في المواسم والإجازات.</p>
+    </div>
+    <div class="menu" id="menu"></div>
+  </div>
+  <div class="pad wide">
+    <div class="go"><button class="btn" type="button" data-book>احسب إقامتك واحجز</button><span>يوصلنا الطلب على واتساب، ونرد عليك بالتأكيد.</span></div>
+  </div>
+</section>
+
+<!-- 8. THE WAY IN: blue route -->
+<section class="way" id="way">
+  <div class="pad wide">
+    <div class="sec-h"><h2 class="rv">الطريق إلى البيت</h2><p class="rv" style="--d:80ms">السيارة توقف في موقف القرية، ومنه خمس دقائق مشي بين الأزقة إلى باب البيت. نستقبلك عند الموقف.</p></div>
+    <div class="maps">
+      <div class="mapbox photo rv" style="--d:100ms">
+        <span class="tag">من موقف القرية إلى المدخل، مشي</span>
+        <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="صورة من الأعلى للقرية عليها مسار المشي من الموقف إلى البيت">
+          <image href="video/dive.jpg" width="1280" height="720"/>
+          <rect width="1280" height="720" fill="#000" opacity=".12"/><g class="pick" aria-hidden="true"><rect id="cell-1-1" x="0" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-2" x="80" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-3" x="160" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-4" x="240" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-5" x="320" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-6" x="400" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-7" x="480" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-8" x="560" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-9" x="640" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-10" x="720" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-11" x="800" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-12" x="880" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-13" x="960" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-14" x="1040" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-15" x="1120" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-16" x="1200" y="0" width="80" height="80" fill="transparent"/><rect id="cell-2-1" x="0" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-2" x="80" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-3" x="160" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-4" x="240" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-5" x="320" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-6" x="400" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-7" x="480" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-8" x="560" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-9" x="640" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-10" x="720" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-11" x="800" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-12" x="880" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-13" x="960" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-14" x="1040" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-15" x="1120" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-16" x="1200" y="80" width="80" height="80" fill="transparent"/><rect id="cell-3-1" x="0" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-2" x="80" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-3" x="160" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-4" x="240" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-5" x="320" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-6" x="400" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-7" x="480" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-8" x="560" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-9" x="640" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-10" x="720" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-11" x="800" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-12" x="880" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-13" x="960" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-14" x="1040" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-15" x="1120" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-16" x="1200" y="160" width="80" height="80" fill="transparent"/><rect id="cell-4-1" x="0" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-2" x="80" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-3" x="160" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-4" x="240" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-5" x="320" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-6" x="400" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-7" x="480" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-8" x="560" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-9" x="640" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-10" x="720" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-11" x="800" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-12" x="880" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-13" x="960" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-14" x="1040" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-15" x="1120" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-16" x="1200" y="240" width="80" height="80" fill="transparent"/><rect id="cell-5-1" x="0" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-2" x="80" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-3" x="160" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-4" x="240" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-5" x="320" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-6" x="400" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-7" x="480" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-8" x="560" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-9" x="640" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-10" x="720" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-11" x="800" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-12" x="880" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-13" x="960" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-14" x="1040" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-15" x="1120" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-16" x="1200" y="320" width="80" height="80" fill="transparent"/><rect id="cell-6-1" x="0" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-2" x="80" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-3" x="160" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-4" x="240" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-5" x="320" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-6" x="400" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-7" x="480" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-8" x="560" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-9" x="640" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-10" x="720" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-11" x="800" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-12" x="880" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-13" x="960" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-14" x="1040" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-15" x="1120" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-16" x="1200" y="400" width="80" height="80" fill="transparent"/><rect id="cell-7-1" x="0" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-2" x="80" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-3" x="160" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-4" x="240" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-5" x="320" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-6" x="400" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-7" x="480" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-8" x="560" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-9" x="640" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-10" x="720" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-11" x="800" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-12" x="880" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-13" x="960" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-14" x="1040" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-15" x="1120" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-16" x="1200" y="480" width="80" height="80" fill="transparent"/><rect id="cell-8-1" x="0" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-2" x="80" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-3" x="160" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-4" x="240" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-5" x="320" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-6" x="400" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-7" x="480" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-8" x="560" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-9" x="640" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-10" x="720" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-11" x="800" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-12" x="880" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-13" x="960" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-14" x="1040" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-15" x="1120" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-16" x="1200" y="560" width="80" height="80" fill="transparent"/><rect id="cell-9-1" x="0" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-2" x="80" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-3" x="160" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-4" x="240" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-5" x="320" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-6" x="400" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-7" x="480" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-8" x="560" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-9" x="640" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-10" x="720" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-11" x="800" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-12" x="880" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-13" x="960" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-14" x="1040" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-15" x="1120" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-16" x="1200" y="640" width="80" height="80" fill="transparent"/></g>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M470 62 C480 95 492 118 500 140 S545 185 575 215 S640 280 664 306" stroke="#fff" stroke-width="18"/>
+            <path d="M470 62 C480 95 492 118 500 140 S545 185 575 215 S640 280 664 306" stroke="var(--route)" stroke-width="10" stroke-dasharray="1 20"/>
+          </g>
+          <g transform="translate(470 62)"><rect x="-20" y="-20" width="40" height="40" fill="var(--route)" stroke="#fff" stroke-width="4"/><text y="11" fill="#fff" font-size="30" font-family="Arial, sans-serif" text-anchor="middle" font-weight="700">P</text></g>
+          <g transform="translate(668 318)"><path d="M0 0c-20-26-30-40-30-54a30 30 0 0 1 60 0c0 14-10 28-30 54z" fill="#ea4335" stroke="#fff" stroke-width="4"/><circle cy="-54" r="11" fill="#a50e0e"/></g>
+          <g font-family="Thmanyah Serif Text, serif" font-size="30" font-weight="700">
+            <rect x="420" y="292" width="200" height="52" fill="#fff"/><text x="520" y="328" fill="#16140f" text-anchor="middle">بيت فلج المسفاة</text>
+            <rect x="270" y="40" width="160" height="48" fill="#fff"/><text x="350" y="73" fill="#16140f" text-anchor="middle">موقف القرية</text>
+            <rect x="300" y="160" width="170" height="44" fill="var(--route)"/><text x="385" y="191" fill="#fff" font-size="24" text-anchor="middle">مشي 5 دقائق</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="info">
+      <div class="vcard rv">
+        <h3>الوصول والمغادرة</h3>
+        <div class="vrow"><span>تسجيل الدخول</span><b class="num">14:00</b></div>
+        <div class="vrow"><span>المغادرة</span><b class="num">12:00</b></div>
+        <div class="vrow"><span>من مسقط</span><b>حوالي ساعتين ونص</b></div>
+      </div>
+      <div class="vcard rv" style="--d:80ms">
+        <h3>تواصل معنا</h3>
+        <address style="font-style:normal">مسفاة العبريين، ولاية الحمراء، محافظة الداخلية</address>
+        <div class="ph"><b class="num" id="phoneTxt">+968 9000 0000</b><button class="copy" type="button" data-copy="+968 9000 0000">نسخ</button></div>
+        <div class="acts"><a class="btn sm" id="waVisit" href="#" target="_blank" rel="noopener">واتساب</a><a class="btn sm dark" href="https://www.google.com/maps/search/?api=1&query=Misfat+Al+Abriyeen" target="_blank" rel="noopener">افتح في خرائط جوجل</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 9. FOOTER: back of the postcard -->
+<footer class="foot">
+  <div class="card-back">
+    <svg class="sc" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path id="scal" fill="var(--field)" d=""/></svg>
+    <div class="cb">
+      <div class="msg">
+        <h2>نشوفك في المسفاة</h2>
+        <p>تعال قبل الغروب بساعة، اشرب القهوة على السطح، وشوف الضو يطلع على الجبل من نفس المكان بكرة الصبح.</p>
+      </div>
+      <div class="addr">
+        <div class="stamp"><img src="img/details_02.jpg" alt="" loading="lazy" width="1800" height="1200"></div>
+        <a href="#" id="waFoot" target="_blank" rel="noopener">واتساب: <bdi class="num">+968 9000 0000</bdi></a>
+        <span>هاتف: <bdi class="num">+968 9000 0000</bdi></span>
+        <span>مسفاة العبريين، الحمراء</span>
+        <a href="#way">الطريق إلى البيت</a>
+      </div>
+    </div>
+    <p class="imprint">© 2026 بيت فلج المسفاة للضيافة · الأسعار وأرقام التواصل تقريبية للعرض</p>
+  </div>
+</footer>
+
+<!-- BOOKING SHEET -->
+<dialog class="book" id="book" aria-labelledby="bkTitle">
+  <form class="bk" id="bkForm" method="dialog">
+    <div class="bk-h"><h2 id="bkTitle">احسب إقامتك</h2><button class="x" type="button" id="bkClose">إغلاق</button></div>
+    <div class="bk-b">
+      <span class="lbl">الغرفة</span>
+      <div class="opts" id="bkRooms"></div>
+      <div class="row2">
+        <div><span class="lbl">تاريخ الوصول</span><div class="fld"><label for="bkIn">اختر اليوم</label><input type="date" id="bkIn"></div></div>
+        <div><span class="lbl">عدد الليالي</span><div class="step"><span id="bkNightsTxt">ليلة</span><div class="c"><button type="button" data-st="nights" data-d="-1" aria-label="أنقص ليلة">−</button><output id="bkNights" class="num">1</output><button type="button" data-st="nights" data-d="1" aria-label="زد ليلة">+</button></div></div></div>
+      </div>
+      <span class="lbl">الضيوف</span>
+      <div class="step"><span>بالغين وأطفال</span><div class="c"><button type="button" data-st="guests" data-d="-1" aria-label="أنقص ضيف">−</button><output id="bkGuests" class="num">2</output><button type="button" data-st="guests" data-d="1" aria-label="زد ضيف">+</button></div></div>
+      <span class="lbl">إضافات</span>
+      <div class="opts" id="bkExtras"></div>
+      <p class="incl-note">مشمول بدون إضافة: الإفطار، جولة حول المكان، وزيارة المتحف.</p>
+      <span class="lbl">اسمك</span>
+      <div class="fld"><label for="bkName">الاسم</label><input id="bkName" autocomplete="name" placeholder="مثال: سالم الهنائي"></div>
+    </div>
+    <div class="bk-f">
+      <div class="tot"><span id="bkSum">ليلة واحدة</span><b class="num" id="bkTotal">—</b></div>
+      <a class="btn" id="bkSend" href="#" target="_blank" rel="noopener">أرسل الطلب على واتساب</a>
+      <p class="err" id="bkErr" aria-live="polite"></p>
+    </div>
+  </form>
+</dialog>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+document.documentElement.classList.add("js");
+var $=function(id){return document.getElementById(id)};
+
+/* ================= CONTENT (placeholders marked) ================= */
+var WA="96890000000";            /* placeholder WhatsApp number */
+var ROOMS=[
+  {id:"dbl",name:"غرفة سرير مزدوج",price:30,img:"double_03",max:2,bed:"سرير مزدوج",desc:"نوافذ خشب منقوشة وسجاد تقليدي."},
+  {id:"sgl",name:"غرفة أسرّة مفردة",price:30,img:"twin_04",max:2,bed:"سريرين مفردين",desc:"جدران طين منحوتة وكوّات مقوّسة."},
+  {id:"fam",name:"غرفة عدة أسرّة",price:45,img:"family_04",max:4,bed:"ثلاثة أسرّة",desc:"للعائلة أو الأصحاب، بنوافذ على الجبال."},
+  {id:"view",name:"غرفة مع إطلالة",price:35,img:"twin_03",max:2,bed:"سريرين",desc:"جدار كامل من النوافذ على الوادي."},
+  {id:"out",name:"غرفة مع جلسة خارجية",price:40,img:"double_02",max:2,bed:"سرير مزدوج",desc:"شرفة بكرسي عماني تطل على القرية."}
+];
+var EXTRAS=[
+  {id:"dinner",name:"عشاء عماني على السطح",price:6,per:"pp",note:"لكل شخص"},
+  {id:"bed",name:"سرير إضافي",price:5,per:"night",note:"لكل ليلة"},
+  {id:"shoot",name:"جلسة تصوير ودرون لرحلتك",price:25,per:"once",note:"صور معدّلة ومقطع قصير"}
+];
+var omr=function(n){return n.toLocaleString("en-US",{maximumFractionDigits:3})+" ر.ع"};
+var wa=function(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)};
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= 1. DESCENT: frames drawn on a canvas by scroll ================= */
+var N=148, frames=new Array(N), loaded=0;
+var cv=$("cv"), ctx=cv.getContext("2d"), stage=$("stage"), sec=$("top");
+var cur=-1, want=0, ticking=false;
+function src(i){return "frames/"+String(i+1).padStart(3,"0")+".jpg"}
+function size(){
+  var dpr=Math.min(window.devicePixelRatio||1,1.6);
+  cv.width=Math.round(stage.clientWidth*dpr); cv.height=Math.round(stage.clientHeight*dpr); cur=-1; draw();
+}
+function nearest(i){
+  for(var d=0;d<N;d++){ if(frames[i-d]&&frames[i-d].ok) return frames[i-d]; if(frames[i+d]&&frames[i+d].ok) return frames[i+d]; }
+  return null;
+}
+function draw(){
+  var f=nearest(want); if(!f) return;
+  if(f.idx===cur) return; cur=f.idx;
+  var iw=f.img.naturalWidth, ih=f.img.naturalHeight, cw=cv.width, ch=cv.height;
+  var s=Math.max(cw/iw,ch/ih), w=iw*s, h=ih*s;
+  ctx.drawImage(f.img,(cw-w)/2,(ch-h)/2,w,h);
+  $("poster").style.visibility="hidden";
+}
+function load(i){
+  if(frames[i]) return;
+  var im=new Image(); frames[i]={img:im,ok:false,idx:i};
+  im.onload=function(){frames[i].ok=true; loaded++; $("loadnote").textContent=loaded<N?Math.round(loaded/N*100)+"٪":""; if(Math.abs(i-want)<6||cur<0){cur=-1;draw();}};
+  im.src=src(i);
+}
+[12,6,3,1].forEach(function(step){for(var i=0;i<N;i+=step) load(i)});
+load(N-1);
+
+var bar=$("bar"), cue=$("cue"), door=$("door");
+function progress(){
+  var r=sec.getBoundingClientRect(), total=sec.offsetHeight-innerHeight;
+  return Math.min(1,Math.max(0,-r.top/total));
+}
+function onScroll(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;
+    var p=progress();
+    want=Math.round(p*(N-1)); draw();
+    cue.style.opacity=p>.04?0:1;
+    door.classList.toggle("on",p>.9);
+    bar.classList.toggle("solid",sec.getBoundingClientRect().bottom<70);
+  });
+}
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("resize",function(){size();onScroll()});
+size(); onScroll();
+
+/* ================= 2. ROOM CARDS ================= */
+$("cards").innerHTML=ROOMS.map(function(r,i){
+  return '<article class="rc rv" style="--d:'+(i*70)+'ms"><div class="ph"><img src="img/'+r.img+'.jpg" alt="'+r.name+'" loading="lazy" width="1800" height="1200"></div>'+
+    '<div class="b"><h3>'+r.name+'</h3><p class="s">'+r.bed+'، حتى '+r.max+' ضيوف</p><p class="s">'+r.desc+'</p>'+
+    '<div class="f"><div class="pr"><b class="num">'+omr(r.price)+'</b><span>لليلة مع الإفطار</span></div><button class="btn sm" type="button" data-book data-room="'+r.id+'">احجز</button></div></div></article>';
+}).join("");
+
+/* ================= videos: play only while on screen ================= */
+var vids=[].slice.call(document.querySelectorAll("video.auto"));
+if("IntersectionObserver" in window){
+  var vo=new IntersectionObserver(function(es){es.forEach(function(e){
+    var v=e.target;
+    if(e.isIntersecting){ if(v.preload==="none") v.preload="auto"; if(!reduce){var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});} }
+    else v.pause();
+  })},{threshold:.4});
+  vids.forEach(function(v){vo.observe(v)});
+}
+
+/* ================= 6. drone rail: buttons + arrow keys ================= */
+var rail=$("rail"), items=[].slice.call(rail.children);
+function railIndex(){
+  var r=rail.getBoundingClientRect(), best=0, bd=1e9;
+  items.forEach(function(it,i){var d=Math.abs(it.getBoundingClientRect().right-r.right); if(d<bd){bd=d;best=i}});
+  return best;
+}
+function go(d){var i=Math.max(0,Math.min(items.length-1,railIndex()+d)); items[i].scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest",inline:"start"});}
+$("railNext").addEventListener("click",function(){go(1)});
+$("railPrev").addEventListener("click",function(){go(-1)});
+rail.addEventListener("keydown",function(e){ if(e.key==="ArrowLeft"){e.preventDefault();go(1)} if(e.key==="ArrowRight"){e.preventDefault();go(-1)} });
+function railState(){var i=railIndex(); $("railPrev").disabled=i===0; $("railNext").disabled=i===items.length-1;}
+rail.addEventListener("scroll",function(){requestAnimationFrame(railState)},{passive:true}); railState();
+
+/* ================= 7. MENU ================= */
+$("menu").innerHTML='<div class="g"><h3 class="rv">الغرف، لليلة</h3>'+ROOMS.map(function(r,i){return '<div class="item rv" style="--d:'+(i*50)+'ms"><div class="l"><span>'+r.name+'</span><span class="num">'+(i?r.price:omr(r.price))+'</span></div><div class="d">'+r.bed+'، حتى '+r.max+' ضيوف</div></div>'}).join("")+'</div>'+
+  '<div class="g"><h3 class="rv">مشمول</h3>'+
+  '<div class="item rv"><div class="l"><span>الإفطار</span><span>مشمول</span></div><div class="d">على السطح كل صباح</div></div>'+
+  '<div class="item rv"><div class="l"><span>جولة حول المكان</span><span>مشمول</span></div><div class="d">الأزقة والفلج والمدرجات</div></div>'+
+  '<div class="item rv"><div class="l"><span>المتحف</span><span>مشمول</span></div><div class="d">مقتنيات من حياة أهل المسفاة</div></div>'+
+  '<h3 class="rv" style="margin-top:80px">على جنب</h3>'+EXTRAS.map(function(e,i){return '<div class="item rv" style="--d:'+(i*50)+'ms"><div class="l"><span>'+e.name+'</span><span class="num">'+(i?e.price:omr(e.price))+'</span></div><div class="d">'+e.note+'</div></div>'}).join("")+'</div>';
+
+/* ================= entrances ================= */
+if("IntersectionObserver" in window && !reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  [].forEach.call(document.querySelectorAll(".rv"),function(el){io.observe(el)});
+} else [].forEach.call(document.querySelectorAll(".rv"),function(el){el.classList.add("in")});
+
+/* ================= footer scallops ================= */
+(function(){var n=innerWidth<700?6:12,w=1200/n,d="M0 24";for(var i=0;i<n;i++){d+=" L"+(i*w)+" 24 A"+(w/2)+" 22 0 0 1 "+((i+1)*w)+" 24"}d+=" Z";$("scal").setAttribute("d",d)})();
+
+/* ================= copy ================= */
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-copy]"); if(!b) return;
+  var t=b.dataset.copy;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="تم النسخ"},function(){
+    var r=document.createRange(); r.selectNodeContents($("phoneTxt")); var s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent="انسخه";
+  });
+  setTimeout(function(){b.textContent="نسخ"},1800);
+});
+$("waVisit").href=wa("السلام عليكم، أبغى أستفسر عن الإقامة في بيت فلج المسفاة.");
+$("waFoot").href=$("waVisit").href;
+(function(){var sv=document.querySelector(".mapbox.photo svg");if(!sv||!window.matchMedia)return;var mq=matchMedia("(max-width:700px)");function f(){sv.setAttribute("viewBox",mq.matches?"255 0 576 720":"0 0 1280 720")}f();mq.addEventListener&&mq.addEventListener("change",f)})();
+
+/* ================= BOOKING (live total → WhatsApp) ================= */
+var dlg=$("book"), st={room:"dbl",nights:1,guests:2,extras:{}};
+$("bkRooms").innerHTML=ROOMS.map(function(r){return '<label class="opt"><input type="radio" name="bkRoom" value="'+r.id+'"><span class="o">'+r.name+'<small>'+r.bed+'، حتى '+r.max+' ضيوف</small></span><b class="num">'+omr(r.price)+'</b></label>'}).join("");
+$("bkExtras").innerHTML=EXTRAS.map(function(x){return '<label class="opt"><input type="checkbox" value="'+x.id+'"><span class="o">'+x.name+'<small>'+x.note+'</small></span><b class="num">'+omr(x.price)+'</b></label>'}).join("");
+var tmr=new Date(); tmr.setDate(tmr.getDate()+1); $("bkIn").min=new Date().toISOString().slice(0,10); $("bkIn").value=tmr.toISOString().slice(0,10);
+function room(){return ROOMS.filter(function(r){return r.id===st.room})[0]}
+function nightsWord(n){return n===1?"ليلة واحدة":n===2?"ليلتين":n+(n<=10?" ليالي":" ليلة")}
+function maxG(){return room().max+(st.extras.bed?1:0)}
+function calc(){
+  var r=room(), t=r.price*st.nights, lines=[];
+  EXTRAS.forEach(function(x){ if(!st.extras[x.id]) return; var v=x.per==="pp"?x.price*st.guests:x.per==="night"?x.price*st.nights:x.price; t+=v; lines.push("- "+x.name+": "+omr(v)); });
+  return {t:t,lines:lines,r:r};
+}
+function fmtDate(v){ if(!v) return ""; var d=new Date(v+"T00:00"); return d.toLocaleDateString("ar-OM",{weekday:"long",day:"numeric",month:"long"}); }
+function render(){
+  [].forEach.call(document.querySelectorAll('input[name="bkRoom"]'),function(i){i.checked=i.value===st.room});
+  [].forEach.call($("bkExtras").querySelectorAll("input"),function(i){i.checked=!!st.extras[i.value]});
+  if(st.guests>maxG()) st.guests=maxG();
+  var r=room();
+  $("bkNights").textContent=st.nights; $("bkGuests").textContent=st.guests; $("bkNightsTxt").textContent=st.nights===1?"ليلة":"ليالي";
+  document.querySelector('[data-st="nights"][data-d="-1"]').disabled=st.nights<=1;
+  document.querySelector('[data-st="guests"][data-d="-1"]').disabled=st.guests<=1;
+  document.querySelector('[data-st="guests"][data-d="1"]').disabled=st.guests>=maxG();
+  var c=calc(); $("bkTotal").textContent=omr(c.t); $("bkSum").textContent=r.name+" · "+nightsWord(st.nights);
+  var name=$("bkName").value.trim();
+  var msg="السلام عليكم، أبغى أحجز في بيت فلج المسفاة:\n"+
+    "- الغرفة: "+r.name+" ("+omr(r.price)+" لليلة)\n"+
+    "- الوصول: "+fmtDate($("bkIn").value)+"\n"+
+    "- المدة: "+nightsWord(st.nights)+"\n"+
+    "- الضيوف: "+st.guests+"\n"+
+    (c.lines.length?"الإضافات:\n"+c.lines.join("\n")+"\n":"")+
+    "الإجمالي التقريبي: "+omr(c.t)+"\n"+
+    (name?"الاسم: "+name:"");
+  $("bkSend").href=wa(msg.trim());
+}
+function openBook(o){
+  if(o.room) st.room=o.room;
+  if(o.extra) st.extras[o.extra]=true;
+  render();
+  if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-book]"); if(!b) return;
+  openBook({room:b.dataset.room,extra:b.dataset.extra});
+});
+$("bkClose").addEventListener("click",function(){dlg.close()});
+dlg.addEventListener("click",function(e){if(e.target===dlg) dlg.close()});
+$("bkRooms").addEventListener("change",function(e){st.room=e.target.value;render()});
+$("bkExtras").addEventListener("change",function(e){st.extras[e.target.value]=e.target.checked;render()});
+["bkIn","bkName"].forEach(function(id){$(id).addEventListener("input",render)});
+[].forEach.call(document.querySelectorAll("[data-st]"),function(b){b.addEventListener("click",function(){
+  var k=b.dataset.st; st[k]=Math.max(1,Math.min(k==="nights"?30:8,st[k]+ +b.dataset.d)); render();
+})});
+$("bkSend").addEventListener("click",function(e){
+  if(!$("bkIn").value){ e.preventDefault(); $("bkErr").textContent="اختر تاريخ الوصول أول."; return; }
+  $("bkErr").textContent="";
+});
+render();
+
+/* ================= open WhatsApp app directly on the real site ================= */
+var isPhone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+var embedded=(function(){try{return window.top!==window.self}catch(e){return true}})();
+function openWhatsApp(link){
+  var u=new URL(link), q="phone="+u.pathname.replace(/\D/g,"")+"&text="+encodeURIComponent(u.searchParams.get("text")||"");
+  if(isPhone){ location.href="whatsapp://send?"+q; setTimeout(function(){ if(!document.hidden) location.href="https://api.whatsapp.com/send?"+q; },1600); }
+  else { var w=window.open("https://api.whatsapp.com/send?"+q,"_blank"); if(!w) location.href="https://api.whatsapp.com/send?"+q; }
+}
+document.addEventListener("click",function(e){
+  var a=e.target.closest('a[href^="https://wa.me/"]'); if(!a||embedded||e.defaultPrevented) return;
+  e.preventDefault(); openWhatsApp(a.href);
+});
+})();
+</script>
+
+</body></html>
