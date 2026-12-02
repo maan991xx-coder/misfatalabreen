@@ -322,7 +322,6 @@ html.lb-open{overflow:hidden}
 .fact b{display:block;color:var(--sand);font-size:13px;font-weight:700;margin-bottom:4px;letter-spacing:.02em}
 @media (max-width:700px){.facts{top:calc(78px + env(safe-area-inset-top,0px));transform:none;inset-inline:var(--m);width:auto}.loadnote{top:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
 @media (max-width:520px){.inc-list{grid-template-columns:1fr}}
-.clips{align-items:start}
 
 /* included: museum gallery card + meals note */
 .inc .gal-wrap{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
@@ -331,29 +330,32 @@ html.lb-open{overflow:hidden}
 .meals{margin-top:14px;max-width:720px;font-size:var(--s-sm);color:var(--field-muted);background:var(--field-2);padding:12px 16px;border-radius:var(--r-sm)}
 .meals b{color:var(--ink);font-weight:700}
 
-/* activities: a trail with paper clippings */
+/* activities: a walking trail with paper clippings */
 .acts-sec{padding-top:var(--gap-sec)}
-.road{position:relative;padding-inline-start:clamp(46px,6vw,72px)}
-.road::before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:clamp(18px,2.4vw,28px);border-inline-start:3px dashed rgba(217,196,163,.55)}
-.stop{position:relative;margin-bottom:clamp(40px,6vw,72px)}
-.stop:last-child{margin-bottom:0}
-.stop .no{position:absolute;inset-inline-start:calc(-1 * clamp(46px,6vw,72px) + clamp(18px,2.4vw,28px) - 18px);top:-2px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--brown);font-weight:900;font-size:17px;box-shadow:0 0 0 6px var(--bg)} /* taste-skill-ignore: ring masks the trail */
-.stop h3{font-size:var(--s-md)}
-.stop .hint{color:var(--muted);font-size:var(--s-sm);margin-top:2px}
-.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px);margin-top:20px}
+.trail{position:relative;margin-top:clamp(28px,4vw,48px)}
+.trail .prints{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:0}
+.trail .fp{fill:var(--sand);opacity:0;transition:opacity .5s ease}
+.trail .fp.on{opacity:.6}
+.road{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);direction:ltr}
+.tstep{width:min(340px,74%);margin-top:44px}
+.tstep:first-child{margin-top:0}
+.tstep.l{justify-self:start}.tstep.m{justify-self:center}.tstep.r{justify-self:end}
+@media (min-width:900px){.tstep{margin-top:-150px}.tstep:first-child{margin-top:0}}
+@media (max-width:899px){.tstep.m{justify-self:center}}
 .clip{position:relative;background:#f3eadb;color:#3B2420;padding:10px 10px 14px;border-radius:var(--r-sm);transform:rotate(var(--rot,-1.2deg));box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1);min-width:0} /* taste-skill-ignore: paper lifts off the page */
 .clip:hover{transform:rotate(0deg) translateY(-4px)}
 .clip::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(217,196,163,.78);transform:rotate(var(--tape,-3deg));border-radius:3px}
-.clip img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#d8ccb8}
+.clip .chip{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:2px 2px 10px;font-size:13px;font-weight:700;color:#3B2420}
+.clip .chip b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brown);color:var(--sand);font-size:13px}
+.clip .chip small{flex-basis:100%;font-weight:400;color:#6b5446;font-size:12px}
+.clip img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#d8ccb8}
 .clip h4{margin:10px 2px 2px;font-size:var(--s-body);line-height:1.25}
 .clip .meta{margin:0 2px;font-size:13px;color:#6b5446;line-height:1.45}
 .clip p.d{margin:8px 2px 0;font-size:var(--s-sm);line-height:1.5;color:#3B2420}
 .clip .ask{margin:12px 2px 0;display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:var(--r-sm);background:var(--brown);color:var(--sand);font-size:var(--s-sm);font-weight:700;text-decoration:none}
 .clip .ask:hover{background:#2a1915}
-.clip.noimg{padding-top:16px}
-.acts-note{margin-top:30px;color:var(--muted);font-size:var(--s-sm);max-width:60ch}
-@media (max-width:1000px){.clips{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.clips{grid-template-columns:1fr}.clip{max-width:420px}}
+.acts-note{margin-top:36px;color:var(--muted);font-size:var(--s-sm);max-width:60ch}
+@media (prefers-reduced-motion:reduce){.trail .fp{transition:none}}
 
 /* way: three cards */
 .way .info{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -506,7 +508,7 @@ html.lb-open{overflow:hidden}
 <section class="acts-sec" id="acts">
   <div class="pad wide">
     <div class="sec-h"><h2 class="rv" data-en="Things to do around Misfat">الأنشطة حول المسفاة</h2><p class="rv" style="--d:80ms" data-en="From the inn's door to the mountain tops, in six stops. Ask us about any of them on WhatsApp.">من باب النزل إلى قمم الجبال، في ست محطات. اسألنا عن أي نشاط على واتساب.</p></div>
-    <ol class="road" id="road"></ol>
+    <div class="trail" id="trail"><svg class="prints" id="trailSvg" aria-hidden="true"></svg><ol class="road" id="road"></ol></div>
     <p class="acts-note" data-en="Prices are per group up to 8 unless stated, set by the activity guides. Bring water, sturdy shoes and suitable clothes.">الأسعار للمجموعة حتى 8 أشخاص إلا إذا ذُكر غير كذا، وتحددها جهة تنظيم الأنشطة. خذ معك ماي وحذاء قوي ولبس مناسب.</p>
   </div>
 </section>
@@ -727,12 +729,18 @@ function nearest(i){
   for(var d=0;d<N;d++){ if(frames[i-d]&&frames[i-d].ok) return frames[i-d]; if(frames[i+d]&&frames[i+d].ok) return frames[i+d]; }
   return null;
 }
-function draw(){
-  var f=nearest(want); if(!f) return;
-  if(f.idx===cur) return; cur=f.idx;
-  var iw=f.img.naturalWidth, ih=f.img.naturalHeight, cw=cv.width, ch=cv.height;
+function paint(img,a){
+  var iw=img.naturalWidth, ih=img.naturalHeight, cw=cv.width, ch=cv.height;
   var s=Math.max(cw/iw,ch/ih), w=iw*s, h=ih*s;
-  ctx.drawImage(f.img,(cw-w)/2,(ch-h)/2,w,h);
+  ctx.globalAlpha=a; ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h); ctx.globalAlpha=1;
+}
+/* blend the two frames either side of the scroll position, so slow scrolling glides instead of stepping */
+function draw(){
+  var i0=Math.floor(want), fr=want-i0, f0=nearest(i0); if(!f0) return;
+  var f1=(fr>.02&&frames[i0+1]&&frames[i0+1].ok)?frames[i0+1]:null;
+  var key=f0.idx+(f1?Math.round(fr*20)/20:0);
+  if(key===cur) return; cur=key;
+  paint(f0.img,1); if(f1) paint(f1.img,fr);
   $("poster").style.visibility="hidden";
 }
 var queue=[], busy=0, MAXC=4;
@@ -772,7 +780,7 @@ function onScroll(){
   requestAnimationFrame(function(){
     ticking=false;
     var p=progress();
-    want=Math.round(p*(N-1)); draw();
+    want=p*(N-1); draw();
     cue.style.opacity=p>.04?0:1;
     door.classList.toggle("on",p>.9);
     facts(p);
@@ -784,30 +792,31 @@ addEventListener("resize",function(){size();onScroll()});
 size();
 
 /* auto-scroll: once every frame is in, after 1.24 s without a touch, glide down to the door */
-var AUTO={on:false,done:false,last:Date.now(),pos:0,t:0,v:0};
-function userAct(){AUTO.last=Date.now(); AUTO.on=false;}
+var AUTO={on:false,done:false,last:Date.now(),t0:0,y0:0,y1:0,dur:0}, IDLE=15000;
+function userAct(){AUTO.last=Date.now(); if(AUTO.on){AUTO.on=false;document.documentElement.style.scrollBehavior=""}}
 ["wheel","touchstart","keydown","mousedown"].forEach(function(ev){addEventListener(ev,userAct,{passive:true})});
 function descentEnd(){return sec.offsetTop+sec.offsetHeight-innerHeight}
 function blocked(){return !gate.hidden||dlg.open||!lb.hidden}
+/* after 15 s with no touch, scroll gently down to the door: slow start, steady glide, soft stop */
 setInterval(function(){
   if(AUTO.done||AUTO.on||reduce) return;
   if(blocked()){AUTO.last=Date.now();return}
   if(loaded<target) return;
   var end=descentEnd();
   if(scrollY>=end-2){AUTO.done=true;return}
-  if(scrollY<sec.offsetTop-4||Date.now()-AUTO.last<1240) return;
-  AUTO.on=true; AUTO.pos=scrollY; AUTO.t=0; AUTO.v=0;
+  if(scrollY<sec.offsetTop-4||Date.now()-AUTO.last<IDLE) return;
+  AUTO.on=true; AUTO.y0=scrollY; AUTO.y1=end; AUTO.t0=0;
+  AUTO.dur=Math.max(6000,26000*(end-scrollY)/Math.max(1,end-sec.offsetTop));
   document.documentElement.style.scrollBehavior="auto";
   requestAnimationFrame(glide);
-},150);
+},250);
+function ease(t){return .5-.5*Math.cos(Math.PI*t)}
 function glide(ts){
-  if(!AUTO.on){document.documentElement.style.scrollBehavior="";return}
-  var dt=AUTO.t?Math.min(50,ts-AUTO.t):16; AUTO.t=ts;
-  var end=descentEnd(), full=(end-sec.offsetTop)/14000;
-  AUTO.v=Math.min(full,AUTO.v+full*dt/700);
-  AUTO.pos=Math.min(end,AUTO.pos+AUTO.v*dt);
-  scrollToY(Math.round(AUTO.pos));
-  if(AUTO.pos>=end){AUTO.on=false;AUTO.done=true;document.documentElement.style.scrollBehavior="";return}
+  if(!AUTO.on) return;
+  if(!AUTO.t0) AUTO.t0=ts;
+  var t=Math.min(1,(ts-AUTO.t0)/AUTO.dur), y=AUTO.y0+(AUTO.y1-AUTO.y0)*ease(t);
+  scrollToY(y);
+  if(t>=1){AUTO.on=false;AUTO.done=true;document.documentElement.style.scrollBehavior="";return}
   requestAnimationFrame(glide);
 }
 
@@ -864,18 +873,55 @@ function buildCards(){
 
 /* ================= 3. ACTIVITIES ================= */
 var ROT=[-1.6,1.2,-.7,1.8,-1.1,.9,-1.9,.6], TAPE=[-3,2.5,-1.5,3.5];
+/* a walking trail: cards wind left, middle, right, middle, left... and footprints join them */
+var POS=["l","m","r","m"];
 function buildActs(){
-  var k=0;
-  $("road").innerHTML=ACTS.map(function(s,si){
+  var k=0, out=[];
+  ACTS.forEach(function(s,si){
     var h=tx(s);
-    return '<li class="stop rv"><span class="no num" aria-hidden="true">'+(si+1)+'</span><h3>'+h[0]+'</h3><p class="hint">'+h[1]+'</p><div class="clips">'+s.items.map(function(a){
-      var t=tx(a); k++;
+    s.items.forEach(function(a,ai){
+      var t=tx(a), pos=POS[k%POS.length]; k++;
       var ask=en()?"Hello, I'd like to ask about this activity: "+t[0]:"السلام عليكم، أبغى أستفسر عن نشاط: "+t[0];
-      return '<article class="clip'+(a.img?'':' noimg')+'" style="--rot:'+ROT[k%ROT.length]+'deg;--tape:'+TAPE[k%TAPE.length]+'deg">'+(a.img?'<img src="img/w/act/'+a.img+'.webp" alt="'+esc(t[0])+'" loading="lazy" decoding="async">':'')+'<h4>'+t[0]+'</h4><p class="meta">'+t[1]+'</p><p class="d">'+t[2]+'</p><a class="ask" href="'+wa(ask)+'" target="_blank" rel="noopener">'+(en()?"Ask about it":"اسأل عنه")+'</a></article>';
-    }).join("")+'</div></li>';
-  }).join("");
+      out.push('<li class="tstep '+pos+'"><article class="clip'+(a.img?'':' noimg')+'" dir="'+(en()?"ltr":"rtl")+'" style="--rot:'+ROT[k%ROT.length]+'deg;--tape:'+TAPE[k%TAPE.length]+'deg">'+
+        '<p class="chip"><b class="num">'+(si+1)+'</b>'+h[0]+(ai===0?'<small>'+h[1]+'</small>':'')+'</p>'+
+        (a.img?'<img src="img/w/act/'+a.img+'.webp" alt="'+esc(t[0])+'" loading="lazy" decoding="async">':'')+
+        '<h4>'+t[0]+'</h4><p class="meta">'+t[1]+'</p><p class="d">'+t[2]+'</p><a class="ask" href="'+wa(ask)+'" target="_blank" rel="noopener">'+(en()?"Ask about it":"اسأل عنه")+'</a></article></li>');
+    });
+  });
+  $("road").innerHTML=out.join("");
+  $$(".tstep",$("road")).forEach(function(li,i){li.classList.add("rv");li.style.setProperty("--d","0ms")});
   reveal($("road"));
+  requestAnimationFrame(drawTrail);
+  $$("img",$("road")).forEach(function(im){im.addEventListener("load",drawTrail,{once:true})});
 }
+var PRINT='<path d="M0-9c3.2 0 4.6 3.4 4 7.2-.5 3.4-2 5.6-4 5.6s-3.5-2.2-4-5.6C-4.6-5.6-3.2-9 0-9z"/><ellipse cx="0" cy="7.6" rx="2.9" ry="3.3"/>';
+var trailT=0, prints=[];
+function drawTrail(){
+  clearTimeout(trailT); trailT=setTimeout(function(){
+    var box=$("trail"), road=$("road"); if(!box||!road.children.length) return;
+    var R=box.getBoundingClientRect(), pts=$$(".tstep .clip",road).map(function(c){var r=c.getBoundingClientRect();return {x:r.left-R.left+r.width/2,y:r.top-R.top+r.height/2}});
+    if(pts.length<2) return;
+    var d="M"+pts[0].x+" "+pts[0].y;
+    for(var i=0;i<pts.length-1;i++){var p=pts[i],q=pts[i+1],my=(p.y+q.y)/2;d+=" C"+p.x+" "+my+" "+q.x+" "+my+" "+q.x+" "+q.y}
+    var svg=$("trailSvg"); svg.setAttribute("viewBox","0 0 "+R.width+" "+R.height); svg.setAttribute("width",R.width); svg.setAttribute("height",R.height);
+    var guide=document.createElementNS("http://www.w3.org/2000/svg","path"); guide.setAttribute("d",d); svg.innerHTML=""; svg.appendChild(guide);
+    var L=guide.getTotalLength(), step=innerWidth<700?30:36, html=[];
+    for(var s=step/2,n=0;s<L;s+=step,n++){
+      var P=guide.getPointAtLength(s), Q=guide.getPointAtLength(Math.min(L,s+1)), ang=Math.atan2(Q.y-P.y,Q.x-P.x), side=n%2?1:-1;
+      var ox=-Math.sin(ang)*6*side, oy=Math.cos(ang)*6*side;
+      html.push('<g class="fp" data-y="'+Math.round(P.y)+'" transform="translate('+(P.x+ox).toFixed(1)+' '+(P.y+oy).toFixed(1)+') rotate('+(ang*180/Math.PI+90).toFixed(1)+') scale(1.3)">'+PRINT+'</g>');
+    }
+    svg.innerHTML=html.join(""); prints=$$(".fp",svg); walk();
+  },60);
+}
+function walk(){
+  if(!prints.length) return;
+  var top=$("trail").getBoundingClientRect().top, line=innerHeight*.72-top;
+  if(reduce) line=1e9;
+  for(var i=0;i<prints.length;i++){var on=+prints[i].dataset.y<line;if(prints[i]._on!==on){prints[i]._on=on;prints[i].classList.toggle("on",on)}}
+}
+addEventListener("scroll",function(){if(prints.length) requestAnimationFrame(walk)},{passive:true});
+addEventListener("resize",drawTrail);
 
 /* ================= copy + contact ================= */
 document.addEventListener("click",function(e){
@@ -989,7 +1035,7 @@ $("bkEdit").addEventListener("click",function(){var h=!$("bkPed").hidden;$("bkPe
 
 /* ================= LIGHTBOX: tap a photo, pinch or wheel to zoom ================= */
 var lb=$("lb"), lbImg=$("lbImg"), lbStage=$("lbStage"), LB={list:[],i:0,z:1,x:0,y:0,from:null};
-var GROUPS=".gal,.band,.seq,.clips,.inc-list";
+var GROUPS=".gal,.band,.seq,#road,.inc-list";
 function zoomable(img){return img&&img.tagName==="IMG"&&img.closest("main")&&!img.classList.contains("poster")}
 function groupOf(img){
   var g=img.closest(GROUPS); if(!g) return [img];
