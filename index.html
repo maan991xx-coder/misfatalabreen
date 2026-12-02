@@ -146,19 +146,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ac figcaption b{font-size:var(--s-body)}
 .ac figcaption span{color:var(--muted);font-size:var(--s-sm)}
 
-/* ---------- 7. prices like a menu ---------- */
-.prices{padding-top:var(--gap-sec)}
-.prices .grid{display:grid;grid-template-columns:3fr 1fr 8fr;align-items:start}
-.prices h2{font-size:var(--s-lg)}
-.prices .side img{width:72%;height:auto;aspect-ratio:4/5;object-fit:cover;margin-top:32px}
-.prices .side p{margin-top:20px;color:var(--muted);font-size:var(--s-sm);max-width:28ch}
-.menu{grid-column:3;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
-.menu h3{font-size:var(--s-md);font-weight:500;margin:0 0 20px}
 .item{margin-bottom:22px}
 .item .l{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-size:var(--s-body)}
 .item .d{font-size:var(--s-sm);color:var(--muted);max-width:36ch}
-.prices .go{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:28px}
-.prices .go span{color:var(--muted);font-size:var(--s-sm)}
 
 /* ---------- 8. the way in: map with a blue route ---------- */
 .way{margin-top:var(--gap-sec);background:var(--field);color:var(--field-ink);padding-block:clamp(80px,10vw,140px)}
@@ -260,10 +250,6 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
   .lede{margin-inline-start:0;width:72%}
   .seq figure{height:88svh}
   .ac .m{aspect-ratio:4/5}
-  .prices .grid{display:block}
-  .prices .side img{width:60%}
-  .menu{grid-template-columns:1fr;margin-top:40px}
-  .menu .g + .g{margin-top:24px}
   .legs{grid-template-columns:1fr}
   .way .info{grid-template-columns:1fr}
   .cb{grid-template-columns:1fr;gap:28px}
@@ -286,7 +272,6 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
       <a class="link" href="#rooms">الغرف</a>
       <a class="link" href="#included">مشمول</a>
       <a class="link" href="#air">من الجو</a>
-      <a class="link" href="#prices">الأسعار</a>
       <a class="link" href="#way">الطريق</a>
     </nav>
     <button class="btn sm" type="button" data-book>احجز</button>
@@ -363,20 +348,6 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
   <div class="pad wide solo rv"><figure class="ac"><div class="m"><img src="img/aerial.jpg" alt="بيوت المسفاة المتراصة والبرج الدائري وبستان النخيل" loading="lazy" width="1800" height="1350"></div><figcaption><b>البيوت فوق بستان النخيل</b><span>صورة بالدرون</span></figcaption></figure></div>
 </section>
 
-<!-- 7. PRICES like a menu -->
-<section class="prices" id="prices">
-  <div class="pad wide grid">
-    <div class="side">
-      <h2 class="rv">الأسعار</h2>
-      <img class="rv" src="img/details_02.jpg" alt="كوّة في جدار الطين فيها دلال قهوة نحاسية" loading="lazy" width="1800" height="1200">
-      <p>أسعار تقريبية لليلة الواحدة، تشمل الإفطار والجولة والمتحف. تتغير في المواسم والإجازات.</p>
-    </div>
-    <div class="menu" id="menu"></div>
-  </div>
-  <div class="pad wide">
-    <div class="go"><button class="btn" type="button" data-book>احسب إقامتك واحجز</button><span>يوصلنا الطلب على واتساب، ونرد عليك بالتأكيد.</span></div>
-  </div>
-</section>
 
 <!-- 8. THE WAY IN: blue route -->
 <section class="way" id="way">
@@ -456,7 +427,7 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
       <div class="step"><span>بالغين وأطفال</span><div class="c"><button type="button" data-st="guests" data-d="-1" aria-label="أنقص ضيف">−</button><output id="bkGuests" class="num">2</output><button type="button" data-st="guests" data-d="1" aria-label="زد ضيف">+</button></div></div>
       <span class="lbl">إضافات</span>
       <div class="opts" id="bkExtras"></div>
-      <p class="incl-note">مشمول بدون إضافة: الإفطار، جولة حول المكان، وزيارة المتحف.</p>
+      <p class="incl-note">مشمول بدون إضافة: الإفطار، جولة حول المكان، وزيارة المتحف.</p><p class="incl-note">الأسعار تقريبية لليلة الواحدة، وتتغير في المواسم والإجازات.</p>
       <span class="lbl">اسمك</span>
       <div class="fld"><label for="bkName">الاسم</label><input id="bkName" autocomplete="name" placeholder="مثال: سالم الهنائي"></div>
     </div>
@@ -573,12 +544,7 @@ if("IntersectionObserver" in window){
 
 
 /* ================= 7. MENU ================= */
-$("menu").innerHTML='<div class="g"><h3 class="rv">الغرف، لليلة</h3>'+ROOMS.map(function(r,i){return '<div class="item rv" style="--d:'+(i*50)+'ms"><div class="l"><span>'+r.name+'</span><span class="num">'+(i?r.price:omr(r.price))+'</span></div><div class="d">'+r.bed+'، حتى '+r.max+' ضيوف</div></div>'}).join("")+'</div>'+
-  '<div class="g"><h3 class="rv">مشمول</h3>'+
-  '<div class="item rv"><div class="l"><span>الإفطار</span><span>مشمول</span></div><div class="d">على السطح كل صباح</div></div>'+
-  '<div class="item rv"><div class="l"><span>جولة حول المكان</span><span>مشمول</span></div><div class="d">الأزقة والفلج والمدرجات</div></div>'+
-  '<div class="item rv"><div class="l"><span>المتحف</span><span>مشمول</span></div><div class="d">مقتنيات من حياة أهل المسفاة</div></div>'+
-  '<h3 class="rv" style="margin-top:80px">على جنب</h3>'+EXTRAS.map(function(e,i){return '<div class="item rv" style="--d:'+(i*50)+'ms"><div class="l"><span>'+e.name+'</span><span class="num">'+(i?e.price:omr(e.price))+'</span></div><div class="d">'+e.note+'</div></div>'}).join("")+'</div>';
+
 
 /* ================= entrances ================= */
 if("IntersectionObserver" in window && !reduce){
