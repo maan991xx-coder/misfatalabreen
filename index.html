@@ -179,7 +179,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .vcard .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
 
 /* ---------- 9. footer: back of the postcard ---------- */
-.foot{background:var(--bg);padding:var(--gap-sec) 0 calc(48px + env(safe-area-inset-bottom,0px))}
+.site-foot{background:var(--bg);padding:48px 16px calc(32px + env(safe-area-inset-bottom,0px))}
 .card-back{position:relative;width:min(1180px,calc(100% - 32px));margin-inline:auto;background:var(--field);color:var(--field-ink);padding:64px clamp(22px,5vw,64px) 28px}
 .card-back svg.sc{position:absolute;inset:-23px 0 auto 0;width:100%;height:24px;display:block}
 .cb{display:grid;grid-template-columns:1fr 1fr;gap:48px}
@@ -188,7 +188,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cb .addr{display:flex;flex-direction:column;gap:12px;font-size:var(--s-body);position:relative;padding-top:8px}
 .cb .addr a{text-decoration:none}
 .cb .addr a:hover{text-decoration:underline}
-.imprint{margin-top:56px;text-align:center;font-size:var(--s-sm);color:var(--field-muted)}
+.imprint{margin:0;text-align:center;font-size:var(--s-sm);color:var(--field-muted)}
 
 /* ---------- booking sheet (the live thing) ---------- */
 dialog.book{padding:0;border:0;margin:0;margin-inline-start:auto;height:100%;max-height:100%;width:min(560px,100%);max-width:100%;background:var(--field);color:var(--field-ink);box-shadow:0 0 80px rgba(0,0,0,.5)} /* taste-skill-ignore: dialog floats */
@@ -402,24 +402,7 @@ dialog.book{border-start-start-radius:var(--r);border-end-start-radius:var(--r)}
 </main>
 
 <!-- 9. FOOTER: back of the postcard -->
-<footer class="foot">
-  <div class="card-back">
-    <svg class="sc" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path id="scal" fill="var(--field)" d=""/></svg>
-    <div class="cb">
-      <div class="msg">
-        <h2>نشوفك في المسفاة</h2>
-        <p>تعال قبل الغروب بساعة، اشرب القهوة على السطح، وشوف الضو يطلع على الجبل من نفس المكان بكرة الصبح.</p>
-      </div>
-      <div class="addr">
-        <a href="#" id="waFoot" target="_blank" rel="noopener">واتساب: <bdi class="num">+968 9000 0000</bdi></a>
-        <span>هاتف: <bdi class="num">+968 9000 0000</bdi></span>
-        <span>مسفاة العبريين، الحمراء</span>
-        <a href="#way">الطريق إلى النزل</a>
-      </div>
-    </div>
-    <p class="imprint">© 2026 بيت فلج المسفاة للضيافة · الأسعار وأرقام التواصل تقريبية للعرض</p>
-  </div>
-</footer>
+<footer class="site-foot"><p class="imprint">© 2026 بيت فلج المسفاة للضيافة</p></footer>
 
 <!-- BOOKING SHEET -->
 <dialog class="book" id="book" aria-labelledby="bkTitle">
@@ -561,8 +544,6 @@ if("IntersectionObserver" in window && !reduce){
   [].forEach.call(document.querySelectorAll(".rv"),function(el){io.observe(el)});
 } else [].forEach.call(document.querySelectorAll(".rv"),function(el){el.classList.add("in")});
 
-/* ================= footer scallops ================= */
-(function(){var n=innerWidth<700?6:12,w=1200/n,d="M0 24";for(var i=0;i<n;i++){d+=" L"+(i*w)+" 24 A"+(w/2)+" 22 0 0 1 "+((i+1)*w)+" 24"}d+=" Z";$("scal").setAttribute("d",d)})();
 
 /* ================= copy ================= */
 document.addEventListener("click",function(e){
@@ -574,7 +555,6 @@ document.addEventListener("click",function(e){
   setTimeout(function(){b.textContent="نسخ"},1800);
 });
 $("waVisit").href=wa("السلام عليكم، أبغى أستفسر عن الإقامة في بيت فلج المسفاة.");
-$("waFoot").href=$("waVisit").href;
 (function(){var sv=document.querySelector(".mapbox.photo svg");if(!sv||!window.matchMedia)return;var mq=matchMedia("(max-width:700px)");function f(){sv.setAttribute("viewBox",mq.matches?"255 0 576 720":"0 0 1280 720")}f();mq.addEventListener&&mq.addEventListener("change",f)})();
 
 /* ================= BOOKING (live total → WhatsApp) ================= */
