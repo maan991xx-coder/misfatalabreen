@@ -134,19 +134,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* ---------- 6. from the air: swipeable cards ---------- */
 .air{padding-top:var(--gap-sec)}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--m);padding-inline:var(--m);padding-bottom:8px;scrollbar-width:none;overscroll-behavior-x:contain}
-.rail::-webkit-scrollbar{display:none}
-.ac{flex:0 0 min(860px,84vw);scroll-snap-align:start;margin:0;min-width:0;background:var(--surface)}
-.ac .m{aspect-ratio:16/9;overflow:hidden;background:#000}
+.ac{margin:0;min-width:0;background:var(--surface)}
+.ac .m{aspect-ratio:21/9;overflow:hidden;background:#000}
 .ac video,.ac img{width:100%;height:100%;object-fit:cover}
 .ac figcaption{display:flex;justify-content:space-between;gap:12px;padding:14px 16px 16px}
 .ac figcaption b{font-size:var(--s-body)}
 .ac figcaption span{color:var(--muted);font-size:var(--s-sm)}
-.rail-nav{display:flex;gap:10px;align-items:center}
-.rail-nav button{width:48px;height:48px;border:0;background:var(--ink);color:var(--bg);font-size:22px;cursor:pointer;transition:transform .15s,opacity .2s}
-.rail-nav button:active{transform:scale(.94)}
-.rail-nav button:disabled{opacity:.3;cursor:default}
-.rail-nav span{color:var(--muted);font-size:var(--s-sm);margin-inline-end:8px}
 .shoot{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:28px}
 .shoot p{max-width:60ch}
 .shoot span{color:var(--muted);font-size:var(--s-sm)}
@@ -172,7 +165,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mapbox{position:relative;background:#e3e5e1;overflow:hidden;min-width:0}
 .mapbox svg{display:block;width:100%;height:auto}
 .mapbox.photo svg{height:100%}
-.mapbox.photo .tag{top:auto;bottom:14px}
+
 @media (max-width:700px){.mapbox.photo{aspect-ratio:4/5}}
 .mapbox .tag{position:absolute;top:14px;inset-inline-start:14px;background:#fff;color:var(--field-ink);font-size:var(--s-sm);padding:6px 12px}
 .legs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
@@ -264,7 +257,6 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
   .band figure:hover{flex-grow:0}
   .lede{margin-inline-start:0;width:72%}
   .seq figure{height:88svh}
-  .ac{flex-basis:86vw}
   .ac .m{aspect-ratio:4/5}
   .prices .grid{display:block}
   .prices .side img{width:60%}
@@ -365,15 +357,8 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
 <section class="air" id="air">
   <div class="pad wide sec-h">
     <h2 class="rv">المسفاة من فوق</h2>
-    <div class="rail-nav"><span>اسحب لتشوف أكثر</span><button type="button" id="railPrev" aria-label="اللقطة السابقة">→</button><button type="button" id="railNext" aria-label="اللقطة التالية">←</button></div>
   </div>
-  <div class="rail" id="rail" tabindex="0" aria-label="لقطات الدرون">
-    <figure class="ac"><div class="m"><video class="auto" muted loop playsinline preload="none" poster="video/valley.jpg" aria-label="الوادي والقرية فوق الواحة"><source src="video/valley.mp4" type="video/mp4"></video></div><figcaption><b>القرية على سفح الوادي</b><span>جدار الجبل ومدرجات النخيل</span></figcaption></figure>
-    <figure class="ac"><div class="m"><video class="auto" muted loop playsinline preload="none" poster="video/orbit.jpg" aria-label="دوران كامل حول القرية"><source src="video/orbit.mp4" type="video/mp4"></video></div><figcaption><b>دوران كامل حول القرية</b><span>والجبل خلفها</span></figcaption></figure>
-    <figure class="ac"><div class="m"><video class="auto" muted loop playsinline preload="none" poster="video/dive.jpg" aria-label="نزول عمودي فوق البيت"><source src="video/dive.mp4" type="video/mp4"></video></div><figcaption><b>من فوق البيت مباشرة</b><span>نزول عمودي على السطح</span></figcaption></figure>
-    <figure class="ac"><div class="m"><video class="auto" muted loop playsinline preload="none" poster="video/top180.jpg" aria-label="دوران من الأعلى فوق البرج الدائري"><source src="video/top180.mp4" type="video/mp4"></video></div><figcaption><b>البرج الدائري والسطوح</b><span>لقطة من الأعلى</span></figcaption></figure>
-    <figure class="ac"><div class="m"><img src="img/aerial.jpg" alt="بيوت المسفاة المتراصة والبرج الدائري وبستان النخيل" loading="lazy" width="1800" height="1350"></div><figcaption><b>البيوت فوق بستان النخيل</b><span>صورة بالدرون</span></figcaption></figure>
-  </div>
+  <div class="pad wide solo rv"><figure class="ac"><div class="m"><img src="img/aerial.jpg" alt="بيوت المسفاة المتراصة والبرج الدائري وبستان النخيل" loading="lazy" width="1800" height="1350"></div><figcaption><b>البيوت فوق بستان النخيل</b><span>صورة بالدرون</span></figcaption></figure></div>
   <div class="pad wide shoot">
     <p class="rv">نصوّر رحلتك بنفس الطريقة: جلسة تصوير لكم في البيت والأزقة مع لقطات درون، وتستلمون الصور ومقطع قصير.</p>
     <button class="btn sm" type="button" data-book data-extra="shoot">أضفها لحجزك</button><span>من 25 ر.ع</span>
@@ -579,19 +564,7 @@ if("IntersectionObserver" in window){
   vids.forEach(function(v){vo.observe(v)});
 }
 
-/* ================= 6. drone rail: buttons + arrow keys ================= */
-var rail=$("rail"), items=[].slice.call(rail.children);
-function railIndex(){
-  var r=rail.getBoundingClientRect(), best=0, bd=1e9;
-  items.forEach(function(it,i){var d=Math.abs(it.getBoundingClientRect().right-r.right); if(d<bd){bd=d;best=i}});
-  return best;
-}
-function go(d){var i=Math.max(0,Math.min(items.length-1,railIndex()+d)); items[i].scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest",inline:"start"});}
-$("railNext").addEventListener("click",function(){go(1)});
-$("railPrev").addEventListener("click",function(){go(-1)});
-rail.addEventListener("keydown",function(e){ if(e.key==="ArrowLeft"){e.preventDefault();go(1)} if(e.key==="ArrowRight"){e.preventDefault();go(-1)} });
-function railState(){var i=railIndex(); $("railPrev").disabled=i===0; $("railNext").disabled=i===items.length-1;}
-rail.addEventListener("scroll",function(){requestAnimationFrame(railState)},{passive:true}); railState();
+
 
 /* ================= 7. MENU ================= */
 $("menu").innerHTML='<div class="g"><h3 class="rv">الغرف، لليلة</h3>'+ROOMS.map(function(r,i){return '<div class="item rv" style="--d:'+(i*50)+'ms"><div class="l"><span>'+r.name+'</span><span class="num">'+(i?r.price:omr(r.price))+'</span></div><div class="d">'+r.bed+'، حتى '+r.max+' ضيوف</div></div>'}).join("")+'</div>'+
