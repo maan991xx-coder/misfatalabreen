@@ -4,6 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="بيت طين للضيافة في مسفاة العبريين، ولاية الحمراء. غرف تراثية بإطلالة على الواحة، والحجز عبر واتساب.">
+<link rel="preload" href="fonts/thmanyah-serif-text-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/thmanyah-serif-text-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Thmanyah Serif Text";src:url("fonts/thmanyah-serif-text-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Thmanyah Serif Text";src:url("fonts/thmanyah-serif-text-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
@@ -15,17 +17,21 @@
    then what is included, the house, the village from the air as swipeable cards, prices, and the way in
    drawn as a blue route on the drone's own top-down view. Dark mud-in-shade ground, plaster fields. */
 :root{
-  --bg:#16130f;          /* mud wall in shade */
-  --surface:#221d17;
-  --ink:#f1f0ed;
-  --muted:#b5afa6;
-  --accent:#b3202c;      /* the crimson of the Sadu cushions on the terrace */
-  --accent-press:#951a24;
-  --accent-ink:#ffffff;
-  --field:#16130f;       /* lime plaster in shade, cool */
-  --field-2:#221d17;
-  --field-ink:#f1f0ed;
-  --field-muted:#b5afa6;
+  /* Shufh brand: dark brown #3B2420 + sand beige #D9C4A3 */
+  --brown:#3B2420;
+  --sand:#D9C4A3;
+  --bg:#1d120f;          /* brand brown, deepened for the ground */
+  --surface:#2c1b17;
+  --ink:#f4ece0;
+  --muted:#c9b89d;
+  --accent:#D9C4A3;      /* sand beige */
+  --accent-press:#c8b08a;
+  --accent-ink:#3B2420;
+  --field:#1d120f;
+  --field-2:#2c1b17;
+  --field-ink:#f4ece0;
+  --field-muted:#c9b89d;
+  --chip:#4a2e28;
   --route:#1a73e8;       /* map convention: the route is blue */
   --scrim:rgba(10,8,6,.62);
 
@@ -59,7 +65,7 @@ button{font:inherit;color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border:0;background:var(--accent);color:var(--accent-ink);font-size:var(--s-body);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s}
 .btn:hover{background:var(--accent-press)}
 .btn:active{transform:scale(.97)}
-.btn.dark{background:#352d25;color:var(--ink)}
+.btn.dark{background:var(--chip);color:var(--ink)}
 .btn.dark:hover{background:#000}
 .btn.sm{min-height:42px;padding:8px 16px;font-size:var(--s-sm)}
 .link{font-size:var(--s-sm);text-decoration:none;opacity:.92;transition:opacity .15s}
@@ -127,6 +133,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .band figure{position:relative;margin:0;flex:var(--g,2) 1 0;min-width:0;overflow:hidden;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
 .band figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .band figure:hover{flex-grow:6}
+.band2{margin-top:8px;height:52svh;min-height:340px}
 .band figure:hover img{transform:scale(1.03)}
 .band figcaption{position:absolute;inset:auto 0 0 0;padding:34px 16px 12px;font-size:var(--s-sm);background:linear-gradient(transparent,rgba(10,8,6,.72))} /* taste-skill-ignore: scrim */
 
@@ -136,7 +143,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pin{position:sticky;top:calc(88px + env(safe-area-inset-top,0px));height:0;z-index:5}
 .stampbox{position:absolute;top:0;inset-inline-end:max(24px,6vw);width:min(300px,calc(100% - 48px));padding:11px;transform:rotate(-4deg);
   background:radial-gradient(circle,transparent 4.5px,#e2cfa9 5px) -7px -7px/14px 14px} /* taste-skill-ignore: perforated stamp edge */
-.lede{position:relative;margin:0;font-size:var(--s-sm);line-height:1.6;color:#2b1d14;background:#e2cfa9;padding:14px 16px 16px;outline:1.5px dashed rgba(59,36,32,.45);outline-offset:-7px;border-radius:2px}
+.lede{position:relative;margin:0;font-size:var(--s-sm);line-height:1.6;color:#2b1d14;background:var(--sand);padding:14px 16px 16px;outline:1.5px dashed rgba(59,36,32,.45);outline-offset:-7px;border-radius:2px}
 .lede b{display:block;font-size:var(--s-body);color:#3b2420}
 .seq figure{position:sticky;top:0;height:100svh;margin:0;overflow:hidden;background:#000}
 .seq figure img{width:100%;height:100%;object-fit:cover}
@@ -176,7 +183,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .vrow span{color:var(--field-muted)}
 .vcard .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
 .vcard .ph b{direction:ltr;unicode-bidi:isolate;font-size:var(--s-body)}
-.copy{border:0;background:#352d25;color:var(--ink);font-size:var(--s-sm);padding:6px 12px;cursor:pointer}
+.copy{border:0;background:var(--chip);color:var(--ink);font-size:var(--s-sm);padding:6px 12px;cursor:pointer}
 .vcard .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
 
 /* ---------- 9. footer: back of the postcard ---------- */
@@ -189,6 +196,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cb .addr{display:flex;flex-direction:column;gap:12px;font-size:var(--s-body);position:relative;padding-top:8px}
 .cb .addr a{text-decoration:none}
 .cb .addr a:hover{text-decoration:underline}
+.shufh{margin:10px 0 0;text-align:center;font-size:var(--s-sm);color:var(--muted)}
+.shufh a{color:var(--sand);text-decoration:none;font-weight:700}
+.shufh a b{font-weight:900}
+.shufh a:hover{text-decoration:underline}
 .imprint{margin:0;text-align:center;font-size:var(--s-sm);color:var(--field-muted)}
 
 /* ---------- booking sheet (the live thing) ---------- */
@@ -199,7 +210,7 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
 .bk{display:flex;flex-direction:column;height:100%}
 .bk-h{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top,0px)) 24px 10px}
 .bk-h h2{font-size:var(--s-md)}
-.x{margin-inline-start:auto;min-height:44px;padding:0 16px;font-size:var(--s-sm);border:0;background:#352d25;color:var(--ink);cursor:pointer}
+.x{margin-inline-start:auto;min-height:44px;padding:0 16px;font-size:var(--s-sm);border:0;background:var(--chip);color:var(--ink);cursor:pointer}
 .bk-b{flex:1;overflow-y:auto;padding:8px 24px 24px}
 .lbl{display:block;font-size:var(--s-sm);color:var(--field-muted);margin:18px 0 8px}
 .opts{display:flex;flex-direction:column;gap:6px}
@@ -208,7 +219,7 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
 .opt .o{flex:1;min-width:0}
 .opt small{display:block;color:var(--field-muted);font-size:var(--s-sm)}
 .opt b{white-space:nowrap}
-.opt:has(input:checked){background:#352d25;outline:2px solid var(--accent)}
+.opt:has(input:checked){background:var(--chip);outline:2px solid var(--accent)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fld{display:flex;flex-direction:column;background:var(--field-2);padding:8px 12px;min-width:0}
 .fld label{font-size:var(--s-sm);color:var(--field-muted)}
@@ -217,7 +228,7 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
 .fld:focus-within{outline:2px solid var(--accent)}
 .step{display:flex;align-items:center;justify-content:space-between;background:var(--field-2);padding:8px 12px}
 .step .c{display:flex;align-items:center;gap:12px}
-.step button{width:40px;height:40px;border:0;background:#352d25;color:var(--ink);font-size:var(--s-body);cursor:pointer}
+.step button{width:40px;height:40px;border:0;background:var(--chip);color:var(--ink);font-size:var(--s-body);cursor:pointer}
 .step button:disabled{opacity:.3;cursor:not-allowed}
 .step output{min-width:1.6em;text-align:center;font-weight:700}
 .incl-note{margin-top:14px;font-size:var(--s-sm);color:var(--field-muted)}
@@ -249,6 +260,9 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
   .band figure:nth-child(1){width:calc(64% - 4px)}.band figure:nth-child(2){width:calc(36% - 4px)}
   .band figure:nth-child(3){width:calc(36% - 4px)}.band figure:nth-child(4){width:calc(64% - 4px)}
   .band figure:hover{flex-grow:0}
+  .band2{display:grid;grid-template-columns:1fr 1fr;height:auto;min-height:0}
+  .band2 figure{width:auto!important;height:auto;aspect-ratio:4/5}
+  .band2 figure:nth-child(5){grid-column:1/-1;aspect-ratio:16/10}
   .stampbox{width:min(230px,calc(100% - 48px));inset-inline-end:16px}
   .seq figure{height:88svh}
   .ac .m{aspect-ratio:4/5}
@@ -275,14 +289,14 @@ dialog.book{border-start-start-radius:var(--r);border-end-start-radius:var(--r)}
 
 /* ---------- language gate ---------- */
 html.gate-open{overflow:hidden}
-.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));background:rgba(14,11,8,.42);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);transition:opacity .45s cubic-bezier(.2,.8,.2,1)}
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));background:rgba(29,18,15,.45);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);transition:opacity .45s cubic-bezier(.2,.8,.2,1)}
 .gate.out{opacity:0;pointer-events:none}
 .gate .gi{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#f4efe6}
 .gate .gn-ar{font-size:clamp(34px,6vw,60px);font-weight:900;line-height:1.15;margin:0}
 .gate .gn-en{font-size:clamp(17px,2vw,21px);font-weight:500;margin:0;opacity:.9}
 .gate .gbtns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center}
 .gate .btn{min-width:150px}
-.gate .btn.dark{background:#352d25;color:#f1f0ed}
+.gate .btn.dark{background:var(--brown);color:var(--sand);box-shadow:inset 0 0 0 1.5px var(--sand)}
 .lang-t{background:none;border:0;color:inherit;font:inherit;font-size:var(--s-sm);cursor:pointer;padding:8px 6px;opacity:.92;border-radius:var(--r-sm)}
 .lang-t:hover{opacity:1;text-decoration:underline}
 [dir="ltr"] dialog.book[open]{animation-name:sheetL}
@@ -312,7 +326,7 @@ html.gate-open{overflow:hidden}
 <!-- 1. THE DESCENT: scroll drives the drone from the sky to the front door -->
 <section class="descent" id="top" aria-label="النزول من السماء إلى باب البيت">
   <div class="stage" id="stage">
-    <img class="poster" id="poster" src="frames/001.jpg" alt="مسفاة العبريين من الجو: بيوت الطين فوق واحة النخيل">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="fm/001.webp"><img class="poster" id="poster" src="fw/001.webp" alt="مسفاة العبريين من الجو: بيوت الطين فوق واحة النخيل" fetchpriority="high" decoding="async"></picture>
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="high"></div>
     <p class="loadnote" id="loadnote" aria-live="polite"></p>
@@ -340,9 +354,9 @@ html.gate-open{overflow:hidden}
       <p class="lead rv" style="--d:80ms">ما تدفع عليها زيادة. تجي مع كل ليلة، لكل الضيوف.</p>
     </div>
     <div class="inc-list">
-      <article class="inc rv"><img src="img/terrace-view_04.jpg" alt="طاولات الإفطار على السطح تحت سقف من السعف" loading="lazy" width="1800" height="1200"><div class="t"><h3>الإفطار على السطح</h3><p>كل صباح، مع إطلالة على الوادي والنخيل.</p></div></article>
-      <article class="inc rv" style="--d:80ms"><img src="img/aerial.jpg" alt="أزقة المسفاة وبيوتها المتراصة فوق بستان النخيل" loading="lazy" width="1800" height="1350"><div class="t"><h3>جولة حول المكان</h3><p>بين الأزقة والفلج ومدرجات النخيل.</p></div></article>
-      <article class="inc rv" style="--d:120ms"><img src="img/terrace-view_02.jpg" alt="جلسات بكراسي وكنب أحمر على السطح المطل على الجبال" loading="lazy" width="1200" height="800"><div class="t"><h3>جلسات السطح</h3><p>كراسي وكنب مظلل تطل على الجبال، طول اليوم.</p></div></article>
+      <article class="inc rv"><img src="img/w/terrace-view_04.webp" alt="طاولات الإفطار على السطح تحت سقف من السعف" loading="lazy" width="1400" height="934"><div class="t"><h3>الإفطار على السطح</h3><p>كل صباح، مع إطلالة على الوادي والنخيل.</p></div></article>
+      <article class="inc rv" style="--d:80ms"><img src="img/w/aerial.webp" alt="أزقة المسفاة وبيوتها المتراصة فوق بستان النخيل" loading="lazy" width="1400" height="1050"><div class="t"><h3>جولة حول المكان</h3><p>بين الأزقة والفلج ومدرجات النخيل.</p></div></article>
+      <article class="inc rv" style="--d:120ms"><img src="img/w/terrace-view_02.webp" alt="جلسات بكراسي وكنب أحمر على السطح المطل على الجبال" loading="lazy" width="1200" height="800"><div class="t"><h3>جلسات السطح</h3><p>كراسي وكنب مظلل تطل على الجبال، طول اليوم.</p></div></article>
       <article class="inc museum rv" style="--d:200ms"><div class="art" aria-hidden="true">
         <svg viewBox="0 0 200 150"><g fill="none" stroke="#dcdedb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40 130h120"/><path d="M58 130c-8-22-6-46 8-58 4-4 6-8 6-14h24c0 6 2 10 6 14 14 12 16 36 8 58"/><path d="M72 58h24"/><path d="M128 130V70c0-12 8-20 18-20h6"/><path d="M128 84h-10c-6 0-8-6-6-10l4-6"/><path d="M146 50l6-14 6 14"/><circle cx="84" cy="100" r="10"/></g></svg></div>
         <div class="t"><h3>المتحف</h3><p>مقتنيات وأدوات من حياة أهل المسفاة زمان، داخل البيت.</p></div></article>
@@ -354,10 +368,17 @@ html.gate-open{overflow:hidden}
 <section class="show" id="views">
   <div class="pad wide sec-h"><h2 class="rv">جلسات على حافة الوادي</h2></div>
   <div class="band rv" style="--d:100ms">
-    <figure style="--g:5" tabindex="0"><img src="img/terrace-view_01.jpg" alt="جلسة السطح بفرش السدو الأحمر" loading="lazy" width="1800" height="1201"><figcaption>السطح، من الفجر إلى آخر الليل</figcaption></figure>
-    <figure style="--g:2" tabindex="0"><img src="img/view-balcony_05.jpg" alt="شرفة خشبية بكرسي عماني تطل على القرية والجبل" loading="lazy" width="1800" height="1201"><figcaption>شرفة على القرية</figcaption></figure>
-    <figure style="--g:3" tabindex="0"><img src="img/terrace-view_03.jpg" alt="جلسة مظللة بإطلالة واسعة على الجبال" loading="lazy" width="1800" height="1200"><figcaption>الجلسة المظللة</figcaption></figure>
-    <figure style="--g:2" tabindex="0"><img src="img/entrance_02.jpg" alt="مدخل البيت بباب خشبي منقوش ودرج من الحجر" loading="lazy" width="1800" height="1201"><figcaption>المدخل</figcaption></figure>
+    <figure style="--g:5" tabindex="0"><img src="img/w/terrace-view_01.webp" alt="جلسة السطح بفرش السدو الأحمر" loading="lazy" width="1400" height="934"><figcaption>السطح، من الفجر إلى آخر الليل</figcaption></figure>
+    <figure style="--g:2" tabindex="0"><img src="img/w/view-balcony_05.webp" alt="شرفة خشبية بكرسي عماني تطل على القرية والجبل" loading="lazy" width="1400" height="934"><figcaption>شرفة على القرية</figcaption></figure>
+    <figure style="--g:3" tabindex="0"><img src="img/w/terrace-view_03.webp" alt="جلسة مظللة بإطلالة واسعة على الجبال" loading="lazy" width="1400" height="934"><figcaption>الجلسة المظللة</figcaption></figure>
+    <figure style="--g:2" tabindex="0"><img src="img/w/entrance_02.webp" alt="مدخل البيت بباب خشبي منقوش ودرج من الحجر" loading="lazy" width="1400" height="934"><figcaption>المدخل</figcaption></figure>
+  </div>
+  <div class="band band2 rv" style="--d:140ms">
+    <figure style="--g:2" tabindex="0"><img src="img/w/corridor.webp" alt="ممر داخل النزل بسجاد أحمر ودرج وجدران عليها خناجر وأدوات قديمة" loading="lazy" width="1400" height="939"><figcaption>الممرات</figcaption></figure>
+    <figure style="--g:3" tabindex="0"><img src="img/w/reception.webp" alt="ساحة الاستقبال بأبواب خشبية حمراء ودرج" loading="lazy" width="1400" height="939"><figcaption>الاستقبال</figcaption></figure>
+    <figure style="--g:3" tabindex="0"><img src="img/w/tv.webp" alt="مجلس فيه تلفاز قديم على خزانة منقوشة وسجادة" loading="lazy" width="1400" height="939"><figcaption>التلفاز القديم في المجلس</figcaption></figure>
+    <figure style="--g:2" tabindex="0"><img src="img/w/niche.webp" alt="كوّة في جدار الطين فيها دلال وفناجين وساعة قديمة" loading="lazy" width="1400" height="939"><figcaption>كوّة القهوة</figcaption></figure>
+    <figure style="--g:2" tabindex="0"><img src="img/w/mandoos.webp" alt="مندوس خشبي منقوش وصور قديمة على الرف" loading="lazy" width="1400" height="939"><figcaption>المندوس</figcaption></figure>
   </div>
 </section>
 
@@ -365,9 +386,9 @@ html.gate-open{overflow:hidden}
 <section class="heritage" aria-label="تفاصيل البيت">
   <div class="pin"><div class="stampbox"><p class="lede rv"><b>مبني كما بُنيت المسفاة</b>جدران من الطين والحجر تحفظ البرودة، سقوف من جذوع النخيل، وكوّات في الجدار للدلال والفناجين.</p></div></div>
   <div class="seq">
-    <figure><img src="img/heritage_04.jpg" alt="مجلس تقليدي بمساند السدو الحمراء ونوافذ خشبية" loading="lazy" width="1800" height="1201"><figcaption>المجلس، بفرش السدو</figcaption></figure>
-    <figure><img src="img/details_01.jpg" alt="سقف تقليدي من جذوع النخيل فوق جدران الطين" loading="lazy" width="1800" height="1201"><figcaption>سقف من جذوع النخيل</figcaption></figure>
-    <figure><img src="img/heritage_02.jpg" alt="غرفة بجدران طين بيضاء ورفوف وكوّات فيها فخار" loading="lazy" width="1800" height="1200"><figcaption>كوّات ورفوف في جدار الطين</figcaption></figure>
+    <figure><img src="img/w/heritage_04.webp" alt="مجلس تقليدي بمساند السدو الحمراء ونوافذ خشبية" loading="lazy" width="1400" height="934"><figcaption>المجلس، بفرش السدو</figcaption></figure>
+    <figure><img src="img/w/details_01.webp" alt="سقف تقليدي من جذوع النخيل فوق جدران الطين" loading="lazy" width="1400" height="934"><figcaption>سقف من جذوع النخيل</figcaption></figure>
+    <figure><img src="img/w/heritage_02.webp" alt="غرفة بجدران طين بيضاء ورفوف وكوّات فيها فخار" loading="lazy" width="1400" height="934"><figcaption>كوّات ورفوف في جدار الطين</figcaption></figure>
   </div>
 </section>
 
@@ -376,7 +397,7 @@ html.gate-open{overflow:hidden}
   <div class="pad wide sec-h">
     <h2 class="rv">المسفاة من فوق</h2>
   </div>
-  <div class="pad wide solo rv"><figure class="ac"><div class="m"><img src="img/aerial.jpg" alt="بيوت المسفاة المتراصة والبرج الدائري وبستان النخيل" loading="lazy" width="1800" height="1350"></div><figcaption><b>البيوت فوق بستان النخيل</b><span>صورة بالدرون</span></figcaption></figure></div>
+  <div class="pad wide solo rv"><figure class="ac"><div class="m"><img src="img/w/aerial.webp" alt="بيوت المسفاة المتراصة والبرج الدائري وبستان النخيل" loading="lazy" width="1400" height="1050"></div><figcaption><b>البيوت فوق بستان النخيل</b><span>صورة بالدرون</span></figcaption></figure></div>
 </section>
 
 
@@ -387,7 +408,7 @@ html.gate-open{overflow:hidden}
     <div class="maps">
       <div class="mapbox photo rv" style="--d:100ms">
         <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="صورة من الأعلى للقرية عليها مسار المشي من الموقف إلى البيت">
-          <image href="video/dive.jpg" width="1280" height="720"/>
+          <image href="img/w/dive.webp" width="1280" height="720"/>
           <rect width="1280" height="720" fill="#000" opacity=".12"/><g class="pick" aria-hidden="true"><rect id="cell-1-1" x="0" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-2" x="80" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-3" x="160" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-4" x="240" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-5" x="320" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-6" x="400" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-7" x="480" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-8" x="560" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-9" x="640" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-10" x="720" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-11" x="800" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-12" x="880" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-13" x="960" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-14" x="1040" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-15" x="1120" y="0" width="80" height="80" fill="transparent"/><rect id="cell-1-16" x="1200" y="0" width="80" height="80" fill="transparent"/><rect id="cell-2-1" x="0" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-2" x="80" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-3" x="160" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-4" x="240" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-5" x="320" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-6" x="400" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-7" x="480" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-8" x="560" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-9" x="640" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-10" x="720" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-11" x="800" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-12" x="880" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-13" x="960" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-14" x="1040" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-15" x="1120" y="80" width="80" height="80" fill="transparent"/><rect id="cell-2-16" x="1200" y="80" width="80" height="80" fill="transparent"/><rect id="cell-3-1" x="0" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-2" x="80" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-3" x="160" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-4" x="240" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-5" x="320" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-6" x="400" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-7" x="480" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-8" x="560" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-9" x="640" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-10" x="720" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-11" x="800" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-12" x="880" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-13" x="960" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-14" x="1040" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-15" x="1120" y="160" width="80" height="80" fill="transparent"/><rect id="cell-3-16" x="1200" y="160" width="80" height="80" fill="transparent"/><rect id="cell-4-1" x="0" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-2" x="80" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-3" x="160" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-4" x="240" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-5" x="320" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-6" x="400" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-7" x="480" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-8" x="560" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-9" x="640" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-10" x="720" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-11" x="800" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-12" x="880" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-13" x="960" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-14" x="1040" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-15" x="1120" y="240" width="80" height="80" fill="transparent"/><rect id="cell-4-16" x="1200" y="240" width="80" height="80" fill="transparent"/><rect id="cell-5-1" x="0" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-2" x="80" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-3" x="160" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-4" x="240" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-5" x="320" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-6" x="400" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-7" x="480" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-8" x="560" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-9" x="640" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-10" x="720" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-11" x="800" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-12" x="880" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-13" x="960" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-14" x="1040" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-15" x="1120" y="320" width="80" height="80" fill="transparent"/><rect id="cell-5-16" x="1200" y="320" width="80" height="80" fill="transparent"/><rect id="cell-6-1" x="0" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-2" x="80" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-3" x="160" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-4" x="240" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-5" x="320" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-6" x="400" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-7" x="480" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-8" x="560" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-9" x="640" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-10" x="720" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-11" x="800" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-12" x="880" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-13" x="960" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-14" x="1040" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-15" x="1120" y="400" width="80" height="80" fill="transparent"/><rect id="cell-6-16" x="1200" y="400" width="80" height="80" fill="transparent"/><rect id="cell-7-1" x="0" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-2" x="80" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-3" x="160" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-4" x="240" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-5" x="320" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-6" x="400" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-7" x="480" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-8" x="560" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-9" x="640" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-10" x="720" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-11" x="800" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-12" x="880" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-13" x="960" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-14" x="1040" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-15" x="1120" y="480" width="80" height="80" fill="transparent"/><rect id="cell-7-16" x="1200" y="480" width="80" height="80" fill="transparent"/><rect id="cell-8-1" x="0" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-2" x="80" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-3" x="160" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-4" x="240" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-5" x="320" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-6" x="400" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-7" x="480" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-8" x="560" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-9" x="640" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-10" x="720" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-11" x="800" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-12" x="880" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-13" x="960" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-14" x="1040" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-15" x="1120" y="560" width="80" height="80" fill="transparent"/><rect id="cell-8-16" x="1200" y="560" width="80" height="80" fill="transparent"/><rect id="cell-9-1" x="0" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-2" x="80" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-3" x="160" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-4" x="240" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-5" x="320" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-6" x="400" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-7" x="480" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-8" x="560" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-9" x="640" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-10" x="720" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-11" x="800" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-12" x="880" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-13" x="960" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-14" x="1040" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-15" x="1120" y="640" width="80" height="80" fill="transparent"/><rect id="cell-9-16" x="1200" y="640" width="80" height="80" fill="transparent"/></g>
           <g fill="none" stroke-linecap="round" stroke-linejoin="round">
             <path d="M470 62 L478 120 C484 170 498 240 521 289 C540 326 600 358 666 360" stroke="#fff" stroke-width="18"/>
@@ -422,7 +443,7 @@ html.gate-open{overflow:hidden}
 </main>
 
 <!-- 9. FOOTER: back of the postcard -->
-<footer class="site-foot"><p class="imprint">© 2026 بيت فلج المسفاة للضيافة</p></footer>
+<footer class="site-foot"><p class="imprint">© 2026 بيت فلج المسفاة للضيافة</p><p class="shufh"><span>جميع الحقوق محفوظة لدى</span> <a href="https://www.instagram.com/shufa.om/" target="_blank" rel="noopener"><b>شوفة</b> <span dir="ltr">shufa.om</span></a></p></footer>
 
 <!-- BOOKING SHEET -->
 <dialog class="book" id="book" aria-labelledby="bkTitle">
@@ -517,7 +538,13 @@ var EN={
 "مشمول بدون إضافة: الإفطار، جولة حول المكان، وزيارة المتحف.":"Included at no extra cost: breakfast, a walk around the village and a museum visit.",
 "الأسعار تقريبية لليلة الواحدة، وتتغير في المواسم والإجازات.":"Prices are approximate per night and change in high season and holidays.",
 "اسمك":"Your name","الاسم":"Name","مثال: سالم الهنائي":"e.g. Salim Al Hinai","أرسل الطلب على واتساب":"Send request on WhatsApp",
-"أنقص ليلة":"One night less","زد ليلة":"One night more","أنقص ضيف":"One guest less","زد ضيف":"One guest more"
+"أنقص ليلة":"One night less",
+"ممر داخل النزل بسجاد أحمر ودرج وجدران عليها خناجر وأدوات قديمة":"A corridor inside the guesthouse with a red runner, stairs and old khanjars on the walls","الممرات":"The corridors",
+"ساحة الاستقبال بأبواب خشبية حمراء ودرج":"The reception court with red wooden doors and stairs","الاستقبال":"Reception",
+"مجلس فيه تلفاز قديم على خزانة منقوشة وسجادة":"A majlis with an old television on a carved cabinet","التلفاز القديم في المجلس":"The old TV in the majlis",
+"كوّة في جدار الطين فيها دلال وفناجين وساعة قديمة":"A niche in the mud wall with coffee pots, cups and an old clock","كوّة القهوة":"The coffee niche",
+"مندوس خشبي منقوش وصور قديمة على الرف":"A carved wooden mandoos chest and old photos on the shelf","المندوس":"The mandoos",
+"جميع الحقوق محفوظة لدى":"All rights reserved by","شوفة":"Shufa","زد ليلة":"One night more","أنقص ضيف":"One guest less","زد ضيف":"One guest more"
 };
 var SVG_EN={"بيت فلج المسفاة":"Guesthouse","موقف القرية":"Car park","مشي 5 دقائق":"5 min walk"};
 var AR={},SVG_AR={};Object.keys(EN).forEach(function(k){AR[EN[k]]=k});Object.keys(SVG_EN).forEach(function(k){SVG_AR[SVG_EN[k]]=k});
@@ -528,10 +555,12 @@ var wa=function(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)};
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ================= 1. DESCENT: frames drawn on a canvas by scroll ================= */
-var N=148, frames=new Array(N), loaded=0;
+var N=75, frames=new Array(N), loaded=0;
+var FDIR=(innerWidth/innerHeight<1)?"fm":"fw";
+var conn=navigator.connection||{}, slow=conn.saveData||/(^|-)2g/.test(conn.effectiveType||"");
 var cv=$("cv"), ctx=cv.getContext("2d"), stage=$("stage"), sec=$("top");
 var cur=-1, want=0, ticking=false;
-function src(i){return "frames/"+String(i+1).padStart(3,"0")+".jpg"}
+function src(i){return FDIR+"/"+String(i+1).padStart(3,"0")+".webp"}
 function size(){
   var dpr=Math.min(window.devicePixelRatio||1,1.6);
   cv.width=Math.round(stage.clientWidth*dpr); cv.height=Math.round(stage.clientHeight*dpr); cur=-1; draw();
@@ -548,14 +577,23 @@ function draw(){
   ctx.drawImage(f.img,(cw-w)/2,(ch-h)/2,w,h);
   $("poster").style.visibility="hidden";
 }
-function load(i){
-  if(frames[i]) return;
-  var im=new Image(); frames[i]={img:im,ok:false,idx:i};
-  im.onload=function(){frames[i].ok=true; loaded++; $("loadnote").textContent=loaded<N?Math.round(loaded/N*100)+(en()?"%":"٪"):""; if(Math.abs(i-want)<6||cur<0){cur=-1;draw();}};
-  im.src=src(i);
+var queue=[], busy=0, MAXC=4;
+function pump(){
+  while(busy<MAXC&&queue.length){
+    var i=queue.shift(); if(frames[i]) continue; busy++;
+    (function(i){
+      var im=new Image(); im.decoding="async"; frames[i]={img:im,ok:false,idx:i};
+      im.onload=function(){frames[i].ok=true; loaded++; busy--; $("loadnote").textContent=loaded<target?Math.round(loaded/target*100)+(en()?"%":"٪"):""; if(Math.abs(i-want)<4||cur<0){cur=-1;draw();} pump();};
+      im.onerror=function(){busy--; pump();};
+      im.src=src(i);
+    })(i);
+  }
 }
-[12,6,3,1].forEach(function(step){for(var i=0;i<N;i+=step) load(i)});
-load(N-1);
+var steps=slow?[8,4]:[8,4,2,1], seen={}, target=0;
+queue.push(0,N-1); seen[0]=seen[N-1]=1;
+steps.forEach(function(st){for(var i=0;i<N;i+=st) if(!seen[i]){seen[i]=1;queue.push(i)}});
+target=queue.length;
+pump();
 
 var bar=$("bar"), cue=$("cue"), door=$("door");
 function progress(){
@@ -582,7 +620,7 @@ function guestsTxt(r){var t=tx(r);return en()?t.bed+", up to "+r.max+" guests":t
 function buildCards(shown){
 $("cards").innerHTML=ROOMS.map(function(r,i){
   var t=tx(r);
-  return '<article class="rc rv'+(shown?' in':'')+'" style="--d:'+(i*70)+'ms"><div class="ph" data-ui><div class="gal" tabindex="0" aria-label="'+(en()?"Photos of "+t.name:"صور "+t.name)+'">'+Array.apply(null,Array(r.n)).map(function(_,j){return '<img src="img/rooms/'+r.img+'_'+(j+1)+'.jpg" alt="'+t.name+(en()?", photo ":"، صورة ")+(j+1)+'" loading="lazy" width="1200" height="800">'}).join("")+'</div>'+(r.n>1?'<button type="button" class="gb gp" aria-label="'+(en()?"Previous photo":"الصورة السابقة")+'">'+(en()?"←":"→")+'</button><button type="button" class="gb gn" aria-label="'+(en()?"Next photo":"الصورة التالية")+'">'+(en()?"→":"←")+'</button><span class="gc">1 / '+r.n+'</span>':'')+'</div>'+
+  return '<article class="rc rv'+(shown?' in':'')+'" style="--d:'+(i*70)+'ms"><div class="ph" data-ui><div class="gal" tabindex="0" aria-label="'+(en()?"Photos of "+t.name:"صور "+t.name)+'">'+Array.apply(null,Array(r.n)).map(function(_,j){return '<img src="img/rooms/w/'+r.img+'_'+(j+1)+'.webp" alt="'+t.name+(en()?", photo ":"، صورة ")+(j+1)+'" loading="lazy" width="1000" height="667" decoding="async">'}).join("")+'</div>'+(r.n>1?'<button type="button" class="gb gp" aria-label="'+(en()?"Previous photo":"الصورة السابقة")+'">'+(en()?"←":"→")+'</button><button type="button" class="gb gn" aria-label="'+(en()?"Next photo":"الصورة التالية")+'">'+(en()?"→":"←")+'</button><span class="gc">1 / '+r.n+'</span>':'')+'</div>'+
     '<div class="b"><h3>'+t.name+'</h3><p class="s">'+guestsTxt(r)+'</p><p class="s">'+t.desc+'</p>'+
     '<div class="f"><div class="pr"><b class="num">'+omr(r.price)+'</b><span>'+(en()?"per night with breakfast":"لليلة مع الإفطار")+'</span></div><button class="btn sm" type="button" data-book data-room="'+r.id+'">'+(en()?"Book":"احجز")+'</button></div></div></article>';
 }).join("");
