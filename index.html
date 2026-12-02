@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><title>بيت فلج المسفاة</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>بيت فلج المسفاة</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -271,9 +272,27 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
 .rc .gb{border-radius:50%}
 .opt:has(input:checked){outline-offset:0}
 dialog.book{border-start-start-radius:var(--r);border-end-start-radius:var(--r)}
+
+/* ---------- language gate ---------- */
+html.gate-open{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));background:rgba(14,11,8,.42);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);transition:opacity .45s cubic-bezier(.2,.8,.2,1)}
+.gate.out{opacity:0;pointer-events:none}
+.gate .gi{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#f4efe6}
+.gate .gn-ar{font-size:clamp(34px,6vw,60px);font-weight:900;line-height:1.15;margin:0}
+.gate .gn-en{font-size:clamp(17px,2vw,21px);font-weight:500;margin:0;opacity:.9}
+.gate .gbtns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.gate .btn{min-width:150px}
+.gate .btn.dark{background:#352d25;color:#f1f0ed}
+.lang-t{background:none;border:0;color:inherit;font:inherit;font-size:var(--s-sm);cursor:pointer;padding:8px 6px;opacity:.92;border-radius:var(--r-sm)}
+.lang-t:hover{opacity:1;text-decoration:underline}
+[dir="ltr"] dialog.book[open]{animation-name:sheetL}
+@keyframes sheetL{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:860px){.lang-t{margin-inline-start:auto}}
+.stage .cue{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.gate{transition:none}}
 </style>
 
-<div dir="rtl" lang="ar">
+<div dir="rtl" lang="ar" id="site">
 
 <header class="bar" id="bar">
   <div class="in pad">
@@ -284,6 +303,7 @@ dialog.book{border-start-start-radius:var(--r);border-end-start-radius:var(--r)}
       <a class="link" href="#air">من الجو</a>
       <a class="link" href="#way">الطريق</a>
     </nav>
+    <button class="lang-t" type="button" id="langT" lang="en">English</button>
     <button class="btn sm" type="button" data-book>احجز</button>
   </div>
 </header>
@@ -431,6 +451,17 @@ dialog.book{border-start-start-radius:var(--r);border-end-start-radius:var(--r)}
   </form>
 </dialog>
 
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="اختر اللغة / Choose language" hidden>
+  <div class="gi">
+    <p class="gn-ar" lang="ar" dir="rtl">بيت فلج المسفاة</p>
+    <p class="gn-en" lang="en" dir="ltr">Bait Falaj Al Misfah</p>
+    <div class="gbtns">
+      <button class="btn" type="button" data-lang="ar" lang="ar">العربية</button>
+      <button class="btn dark" type="button" data-lang="en" lang="en">English</button>
+    </div>
+  </div>
+</div>
+
 </div>
 
 <script>
@@ -442,17 +473,57 @@ var $=function(id){return document.getElementById(id)};
 /* ================= CONTENT (placeholders marked) ================= */
 var WA="96890000000";            /* placeholder WhatsApp number */
 var ROOMS=[
-  {id:"dbl",name:"غرفة سرير مزدوج",price:30,img:"dbl",n:7,max:2,bed:"سرير مزدوج",desc:"نوافذ خشب منقوشة وسجاد تقليدي."},
-  {id:"sgl",name:"غرفة أسرّة مفردة",price:30,img:"sgl",n:4,max:2,bed:"سريرين مفردين",desc:"جدران طين منحوتة وكوّات مقوّسة."},
-  {id:"fam",name:"غرفة عدة أسرّة",price:45,img:"fam",n:3,max:4,bed:"ثلاثة أسرّة",desc:"للعائلة أو الأصحاب، بنوافذ على الجبال."},
-  {id:"view",name:"غرفة مع إطلالة",price:35,img:"view",n:4,max:2,bed:"سريرين",desc:"جدار كامل من النوافذ على الوادي."},
-  {id:"out",name:"غرفة مع جلسة خارجية",price:40,img:"out",n:4,max:2,bed:"سرير مزدوج",desc:"شرفة بكرسي عماني تطل على القرية."}
+  {id:"dbl",price:30,img:"dbl",n:7,max:2,ar:{name:"غرفة سرير مزدوج",bed:"سرير مزدوج",desc:"نوافذ خشب منقوشة وسجاد تقليدي."},en:{name:"Double room",bed:"Double bed",desc:"Carved wooden windows and traditional rugs."}},
+  {id:"sgl",price:30,img:"sgl",n:4,max:2,ar:{name:"غرفة أسرّة مفردة",bed:"سريرين مفردين",desc:"جدران طين منحوتة وكوّات مقوّسة."},en:{name:"Twin room",bed:"Two single beds",desc:"Sculpted mud walls and arched niches."}},
+  {id:"fam",price:45,img:"fam",n:3,max:4,ar:{name:"غرفة عدة أسرّة",bed:"ثلاثة أسرّة",desc:"للعائلة أو الأصحاب، بنوافذ على الجبال."},en:{name:"Family room",bed:"Three beds",desc:"For family or friends, with windows on the mountains."}},
+  {id:"view",price:35,img:"view",n:4,max:2,ar:{name:"غرفة مع إطلالة",bed:"سريرين",desc:"جدار كامل من النوافذ على الوادي."},en:{name:"Room with a view",bed:"Two beds",desc:"A whole wall of windows onto the wadi."}},
+  {id:"out",price:40,img:"out",n:4,max:2,ar:{name:"غرفة مع جلسة خارجية",bed:"سرير مزدوج",desc:"شرفة بكرسي عماني تطل على القرية."},en:{name:"Room with outdoor seating",bed:"Double bed",desc:"A balcony with an Omani chair overlooking the village."}}
 ];
 var EXTRAS=[
-  {id:"dinner",name:"عشاء عماني على السطح",price:6,per:"pp",note:"لكل شخص"},
-  {id:"bed",name:"سرير إضافي",price:5,per:"night",note:"لكل ليلة"}
+  {id:"dinner",price:6,per:"pp",ar:{name:"عشاء عماني على السطح",note:"لكل شخص"},en:{name:"Omani dinner on the roof",note:"per person"}},
+  {id:"bed",price:5,per:"night",ar:{name:"سرير إضافي",note:"لكل ليلة"},en:{name:"Extra bed",note:"per night"}}
 ];
-var omr=function(n){return n.toLocaleString("en-US",{maximumFractionDigits:3})+" ر.ع"};
+/* ================= LANGUAGE ================= */
+var LANG="ar";
+var EN={
+"بيت فلج المسفاة":"Bait Falaj Al Misfah","أقسام الصفحة":"Page sections","الغرف":"Rooms","مشمول":"Included","من الجو":"From above","الطريق":"The way","احجز":"Book",
+"النزول من السماء إلى باب البيت":"Descending from the sky to the front door",
+"مسفاة العبريين من الجو: بيوت الطين فوق واحة النخيل":"Misfat Al Abriyeen from the air: mud houses above the palm oasis",
+"بيت فلج المسفاة · مسفاة العبريين":"Bait Falaj Al Misfah · Misfat Al Abriyeen","مرّر ↓":"Scroll ↓","ادخل البيت":"Step inside",
+"خمسة أنواع، كلها بحمام خاص وتكييف، والإفطار وجولة حول المكان مشمولة.":"Five kinds of room, each with a private bathroom and air conditioning. Breakfast and a walk around the village are included.",
+"مشمول في إقامتك":"Included in your stay","ما تدفع عليها زيادة. تجي مع كل ليلة، لكل الضيوف.":"No extra charge. It comes with every night, for every guest.",
+"طاولات الإفطار على السطح تحت سقف من السعف":"Breakfast tables on the roof under a palm-frond shade","الإفطار على السطح":"Breakfast on the roof","كل صباح، مع إطلالة على الوادي والنخيل.":"Every morning, looking over the wadi and the palms.",
+"أزقة المسفاة وبيوتها المتراصة فوق بستان النخيل":"Misfat's lanes and close-packed houses above the palm grove","جولة حول المكان":"A walk around the village","بين الأزقة والفلج ومدرجات النخيل.":"Through the lanes, along the falaj and the terraced palm groves.",
+"جلسات بكراسي وكنب أحمر على السطح المطل على الجبال":"Chairs and red sofas on the roof facing the mountains","جلسات السطح":"Roof seating","كراسي وكنب مظلل تطل على الجبال، طول اليوم.":"Shaded chairs and sofas facing the mountains, all day long.",
+"المتحف":"The museum","مقتنيات وأدوات من حياة أهل المسفاة زمان، داخل البيت.":"Objects and tools from old Misfat life, inside the house.",
+"جلسات على حافة الوادي":"Seats on the edge of the wadi",
+"جلسة السطح بفرش السدو الأحمر":"Roof seating laid with red Sadu","السطح، من الفجر إلى آخر الليل":"The roof, from dawn to late night",
+"شرفة خشبية بكرسي عماني تطل على القرية والجبل":"A wooden balcony with an Omani chair over the village and mountain","شرفة على القرية":"A balcony over the village",
+"جلسة مظللة بإطلالة واسعة على الجبال":"A shaded terrace with a wide mountain view","الجلسة المظللة":"The shaded terrace",
+"مدخل البيت بباب خشبي منقوش ودرج من الحجر":"The house entrance, a carved wooden door and stone steps","المدخل":"The entrance",
+"تفاصيل البيت":"Details of the house","مبني كما بُنيت المسفاة":"Built the way Misfat was built",
+"جدران من الطين والحجر تحفظ البرودة، سقوف من جذوع النخيل، وكوّات في الجدار للدلال والفناجين.":"Mud and stone walls that keep the cool, ceilings of palm trunks, and niches in the wall for coffee pots and cups.",
+"مجلس تقليدي بمساند السدو الحمراء ونوافذ خشبية":"A traditional majlis with red Sadu cushions and wooden windows","المجلس، بفرش السدو":"The majlis, laid with Sadu",
+"سقف تقليدي من جذوع النخيل فوق جدران الطين":"A traditional palm-trunk ceiling over mud walls","سقف من جذوع النخيل":"A ceiling of palm trunks",
+"غرفة بجدران طين بيضاء ورفوف وكوّات فيها فخار":"A room with white mud walls, shelves and niches holding pottery","كوّات ورفوف في جدار الطين":"Niches and shelves in the mud wall",
+"المسفاة من فوق":"Misfat from above","بيوت المسفاة المتراصة والبرج الدائري وبستان النخيل":"Misfat's close-packed houses, the round tower and the palm grove","البيوت فوق بستان النخيل":"The houses above the palm grove","صورة بالدرون":"Drone photo",
+"الطريق إلى النزل":"The way to the guesthouse",
+"السيارة توقف في موقف القرية، ومنه خمس دقائق مشي بين الأزقة إلى باب النزل. نستقبلك عند الموقف.":"Leave the car at the village car park. From there it's a five-minute walk through the lanes to our door, and we'll meet you at the car park.",
+"صورة من الأعلى للقرية عليها مسار المشي من الموقف إلى البيت":"Top-down photo of the village with the walking route from the car park to the house",
+"الوصول والمغادرة":"Arrival and departure","تسجيل الدخول":"Check-in","المغادرة":"Check-out","من مسقط":"From Muscat","حوالي ساعتين ونص":"About 2.5 hours",
+"تواصل معنا":"Contact us","مسفاة العبريين، ولاية الحمراء، محافظة الداخلية":"Misfat Al Abriyeen, Al Hamra, Ad Dakhiliyah, Oman","نسخ":"Copy","واتساب":"WhatsApp","افتح في خرائط جوجل":"Open in Google Maps",
+"© 2026 بيت فلج المسفاة للضيافة":"© 2026 Bait Falaj Al Misfah Guesthouse",
+"احسب إقامتك":"Plan your stay","إغلاق":"Close","الغرفة":"Room","تاريخ الوصول":"Arrival date","اختر اليوم":"Pick a day","عدد الليالي":"Nights","الضيوف":"Guests","بالغين وأطفال":"Adults and children","إضافات":"Extras",
+"مشمول بدون إضافة: الإفطار، جولة حول المكان، وزيارة المتحف.":"Included at no extra cost: breakfast, a walk around the village and a museum visit.",
+"الأسعار تقريبية لليلة الواحدة، وتتغير في المواسم والإجازات.":"Prices are approximate per night and change in high season and holidays.",
+"اسمك":"Your name","الاسم":"Name","مثال: سالم الهنائي":"e.g. Salim Al Hinai","أرسل الطلب على واتساب":"Send request on WhatsApp",
+"أنقص ليلة":"One night less","زد ليلة":"One night more","أنقص ضيف":"One guest less","زد ضيف":"One guest more"
+};
+var SVG_EN={"بيت فلج المسفاة":"Guesthouse","موقف القرية":"Car park","مشي 5 دقائق":"5 min walk"};
+var AR={},SVG_AR={};Object.keys(EN).forEach(function(k){AR[EN[k]]=k});Object.keys(SVG_EN).forEach(function(k){SVG_AR[SVG_EN[k]]=k});
+var en=function(){return LANG==="en"};
+var tx=function(o){return o[LANG]};
+var omr=function(n){return n.toLocaleString("en-US",{maximumFractionDigits:3})+(en()?" OMR":" ر.ع")};
 var wa=function(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)};
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -480,7 +551,7 @@ function draw(){
 function load(i){
   if(frames[i]) return;
   var im=new Image(); frames[i]={img:im,ok:false,idx:i};
-  im.onload=function(){frames[i].ok=true; loaded++; $("loadnote").textContent=loaded<N?Math.round(loaded/N*100)+"٪":""; if(Math.abs(i-want)<6||cur<0){cur=-1;draw();}};
+  im.onload=function(){frames[i].ok=true; loaded++; $("loadnote").textContent=loaded<N?Math.round(loaded/N*100)+(en()?"%":"٪"):""; if(Math.abs(i-want)<6||cur<0){cur=-1;draw();}};
   im.src=src(i);
 }
 [12,6,3,1].forEach(function(step){for(var i=0;i<N;i+=step) load(i)});
@@ -507,20 +578,26 @@ addEventListener("resize",function(){size();onScroll()});
 size(); onScroll();
 
 /* ================= 2. ROOM CARDS ================= */
+function guestsTxt(r){var t=tx(r);return en()?t.bed+", up to "+r.max+" guests":t.bed+"، حتى "+r.max+" ضيوف"}
+function buildCards(shown){
 $("cards").innerHTML=ROOMS.map(function(r,i){
-  return '<article class="rc rv" style="--d:'+(i*70)+'ms"><div class="ph" data-ui><div class="gal" tabindex="0" aria-label="صور '+r.name+'">'+Array.apply(null,Array(r.n)).map(function(_,j){return '<img src="img/rooms/'+r.img+'_'+(j+1)+'.jpg" alt="'+r.name+'، صورة '+(j+1)+'" loading="lazy" width="1200" height="800">'}).join("")+'</div>'+(r.n>1?'<button type="button" class="gb gp" aria-label="الصورة السابقة">→</button><button type="button" class="gb gn" aria-label="الصورة التالية">←</button><span class="gc">1 / '+r.n+'</span>':'')+'</div>'+
-    '<div class="b"><h3>'+r.name+'</h3><p class="s">'+r.bed+'، حتى '+r.max+' ضيوف</p><p class="s">'+r.desc+'</p>'+
-    '<div class="f"><div class="pr"><b class="num">'+omr(r.price)+'</b><span>لليلة مع الإفطار</span></div><button class="btn sm" type="button" data-book data-room="'+r.id+'">احجز</button></div></div></article>';
+  var t=tx(r);
+  return '<article class="rc rv'+(shown?' in':'')+'" style="--d:'+(i*70)+'ms"><div class="ph" data-ui><div class="gal" tabindex="0" aria-label="'+(en()?"Photos of "+t.name:"صور "+t.name)+'">'+Array.apply(null,Array(r.n)).map(function(_,j){return '<img src="img/rooms/'+r.img+'_'+(j+1)+'.jpg" alt="'+t.name+(en()?", photo ":"، صورة ")+(j+1)+'" loading="lazy" width="1200" height="800">'}).join("")+'</div>'+(r.n>1?'<button type="button" class="gb gp" aria-label="'+(en()?"Previous photo":"الصورة السابقة")+'">'+(en()?"←":"→")+'</button><button type="button" class="gb gn" aria-label="'+(en()?"Next photo":"الصورة التالية")+'">'+(en()?"→":"←")+'</button><span class="gc">1 / '+r.n+'</span>':'')+'</div>'+
+    '<div class="b"><h3>'+t.name+'</h3><p class="s">'+guestsTxt(r)+'</p><p class="s">'+t.desc+'</p>'+
+    '<div class="f"><div class="pr"><b class="num">'+omr(r.price)+'</b><span>'+(en()?"per night with breakfast":"لليلة مع الإفطار")+'</span></div><button class="btn sm" type="button" data-book data-room="'+r.id+'">'+(en()?"Book":"احجز")+'</button></div></div></article>';
 }).join("");
 [].forEach.call(document.querySelectorAll(".rc .ph"),function(ph){
   var g=ph.querySelector(".gal"),c=ph.querySelector(".gc"),n=g.children.length;if(n<2)return;
+  var rtl=function(){return getComputedStyle(g).direction==="rtl"};
   function idx(){return Math.round(Math.abs(g.scrollLeft)/g.clientWidth)}
-  function go(d){var i=Math.max(0,Math.min(n-1,idx()+d));g.scrollTo({left:(getComputedStyle(g).direction==="rtl"?-1:1)*i*g.clientWidth,behavior:reduce?"auto":"smooth"})}
+  function go(d){var i=Math.max(0,Math.min(n-1,idx()+d));g.scrollTo({left:(rtl()?-1:1)*i*g.clientWidth,behavior:reduce?"auto":"smooth"})}
   ph.querySelector(".gn").addEventListener("click",function(e){e.stopPropagation();go(1)});
   ph.querySelector(".gp").addEventListener("click",function(e){e.stopPropagation();go(-1)});
-  g.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){e.preventDefault();go(1)}if(e.key==="ArrowRight"){e.preventDefault();go(-1)}});
+  g.addEventListener("keydown",function(e){var f=rtl()?"ArrowLeft":"ArrowRight",b=rtl()?"ArrowRight":"ArrowLeft";if(e.key===f){e.preventDefault();go(1)}if(e.key===b){e.preventDefault();go(-1)}});
   g.addEventListener("scroll",function(){c.textContent=(idx()+1)+" / "+n},{passive:true});
 });
+}
+buildCards(false);
 
 /* ================= videos: play only while on screen ================= */
 var vids=[].slice.call(document.querySelectorAll("video.auto"));
@@ -549,41 +626,53 @@ if("IntersectionObserver" in window && !reduce){
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-copy]"); if(!b) return;
   var t=b.dataset.copy;
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="تم النسخ"},function(){
-    var r=document.createRange(); r.selectNodeContents($("phoneTxt")); var s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent="انسخه";
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent=en()?"Copied":"تم النسخ"},function(){
+    var r=document.createRange(); r.selectNodeContents($("phoneTxt")); var s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent=en()?"Copy it":"انسخه";
   });
-  setTimeout(function(){b.textContent="نسخ"},1800);
+  setTimeout(function(){b.textContent=en()?"Copy":"نسخ"},1800);
 });
-$("waVisit").href=wa("السلام عليكم، أبغى أستفسر عن الإقامة في بيت فلج المسفاة.");
+function setVisit(){$("waVisit").href=wa(en()?"Hello, I'd like to ask about staying at Bait Falaj Al Misfah.":"السلام عليكم، أبغى أستفسر عن الإقامة في بيت فلج المسفاة.")}
+setVisit();
 (function(){var sv=document.querySelector(".mapbox.photo svg");if(!sv||!window.matchMedia)return;var mq=matchMedia("(max-width:700px)");function f(){sv.setAttribute("viewBox",mq.matches?"255 0 576 720":"0 0 1280 720")}f();mq.addEventListener&&mq.addEventListener("change",f)})();
 
 /* ================= BOOKING (live total → WhatsApp) ================= */
 var dlg=$("book"), st={room:"dbl",nights:1,guests:2,extras:{}};
-$("bkRooms").innerHTML=ROOMS.map(function(r){return '<label class="opt"><input type="radio" name="bkRoom" value="'+r.id+'"><span class="o">'+r.name+'<small>'+r.bed+'، حتى '+r.max+' ضيوف</small></span><b class="num">'+omr(r.price)+'</b></label>'}).join("");
-$("bkExtras").innerHTML=EXTRAS.map(function(x){return '<label class="opt"><input type="checkbox" value="'+x.id+'"><span class="o">'+x.name+'<small>'+x.note+'</small></span><b class="num">'+omr(x.price)+'</b></label>'}).join("");
+function buildOpts(){
+$("bkRooms").innerHTML=ROOMS.map(function(r){return '<label class="opt"><input type="radio" name="bkRoom" value="'+r.id+'"><span class="o">'+tx(r).name+'<small>'+guestsTxt(r)+'</small></span><b class="num">'+omr(r.price)+'</b></label>'}).join("");
+$("bkExtras").innerHTML=EXTRAS.map(function(x){return '<label class="opt"><input type="checkbox" value="'+x.id+'"><span class="o">'+tx(x).name+'<small>'+tx(x).note+'</small></span><b class="num">'+omr(x.price)+'</b></label>'}).join("");
+}
+buildOpts();
 var tmr=new Date(); tmr.setDate(tmr.getDate()+1); $("bkIn").min=new Date().toISOString().slice(0,10); $("bkIn").value=tmr.toISOString().slice(0,10);
 function room(){return ROOMS.filter(function(r){return r.id===st.room})[0]}
-function nightsWord(n){return n===1?"ليلة واحدة":n===2?"ليلتين":n+(n<=10?" ليالي":" ليلة")}
+function nightsWord(n){if(en())return n===1?"1 night":n+" nights";return n===1?"ليلة واحدة":n===2?"ليلتين":n+(n<=10?" ليالي":" ليلة")}
 function maxG(){return room().max+(st.extras.bed?1:0)}
 function calc(){
   var r=room(), t=r.price*st.nights, lines=[];
-  EXTRAS.forEach(function(x){ if(!st.extras[x.id]) return; var v=x.per==="pp"?x.price*st.guests:x.per==="night"?x.price*st.nights:x.price; t+=v; lines.push("- "+x.name+": "+omr(v)); });
+  EXTRAS.forEach(function(x){ if(!st.extras[x.id]) return; var v=x.per==="pp"?x.price*st.guests:x.per==="night"?x.price*st.nights:x.price; t+=v; lines.push("- "+tx(x).name+": "+omr(v)); });
   return {t:t,lines:lines,r:r};
 }
-function fmtDate(v){ if(!v) return ""; var d=new Date(v+"T00:00"); return d.toLocaleDateString("ar-OM",{weekday:"long",day:"numeric",month:"long"}); }
+function fmtDate(v){ if(!v) return ""; var d=new Date(v+"T00:00"); return d.toLocaleDateString(en()?"en-GB":"ar-OM",{weekday:"long",day:"numeric",month:"long"}); }
 function render(){
   [].forEach.call(document.querySelectorAll('input[name="bkRoom"]'),function(i){i.checked=i.value===st.room});
   [].forEach.call($("bkExtras").querySelectorAll("input"),function(i){i.checked=!!st.extras[i.value]});
   if(st.guests>maxG()) st.guests=maxG();
   var r=room();
-  $("bkNights").textContent=st.nights; $("bkGuests").textContent=st.guests; $("bkNightsTxt").textContent=st.nights===1?"ليلة":"ليالي";
+  $("bkNights").textContent=st.nights; $("bkGuests").textContent=st.guests; $("bkNightsTxt").textContent=en()?(st.nights===1?"night":"nights"):(st.nights===1?"ليلة":"ليالي");
   document.querySelector('[data-st="nights"][data-d="-1"]').disabled=st.nights<=1;
   document.querySelector('[data-st="guests"][data-d="-1"]').disabled=st.guests<=1;
   document.querySelector('[data-st="guests"][data-d="1"]').disabled=st.guests>=maxG();
-  var c=calc(); $("bkTotal").textContent=omr(c.t); $("bkSum").textContent=r.name+" · "+nightsWord(st.nights);
-  var name=$("bkName").value.trim();
-  var msg="السلام عليكم، أبغى أحجز في بيت فلج المسفاة:\n"+
-    "- الغرفة: "+r.name+" ("+omr(r.price)+" لليلة)\n"+
+  var c=calc(); $("bkTotal").textContent=omr(c.t); $("bkSum").textContent=tx(r).name+" · "+nightsWord(st.nights);
+  var name=$("bkName").value.trim(), msg;
+  if(en()) msg="Hello, I'd like to book at Bait Falaj Al Misfah:\n"+
+    "- Room: "+tx(r).name+" ("+omr(r.price)+" per night)\n"+
+    "- Arrival: "+fmtDate($("bkIn").value)+"\n"+
+    "- Stay: "+nightsWord(st.nights)+"\n"+
+    "- Guests: "+st.guests+"\n"+
+    (c.lines.length?"Extras:\n"+c.lines.join("\n")+"\n":"")+
+    "Estimated total: "+omr(c.t)+"\n"+
+    (name?"Name: "+name:"");
+  else msg="السلام عليكم، أبغى أحجز في بيت فلج المسفاة:\n"+
+    "- الغرفة: "+tx(r).name+" ("+omr(r.price)+" لليلة)\n"+
     "- الوصول: "+fmtDate($("bkIn").value)+"\n"+
     "- المدة: "+nightsWord(st.nights)+"\n"+
     "- الضيوف: "+st.guests+"\n"+
@@ -611,10 +700,51 @@ $("bkExtras").addEventListener("change",function(e){st.extras[e.target.value]=e.
   var k=b.dataset.st; st[k]=Math.max(1,Math.min(k==="nights"?30:8,st[k]+ +b.dataset.d)); render();
 })});
 $("bkSend").addEventListener("click",function(e){
-  if(!$("bkIn").value){ e.preventDefault(); $("bkErr").textContent="اختر تاريخ الوصول أول."; return; }
+  if(!$("bkIn").value){ e.preventDefault(); $("bkErr").textContent=en()?"Pick an arrival date first.":"اختر تاريخ الوصول أول."; return; }
   $("bkErr").textContent="";
 });
 render();
+
+/* ================= LANGUAGE SWITCH + GATE ================= */
+var site=$("site"), gate=$("gate"), META_AR=document.querySelector('meta[name="description"]');
+var DESC={ar:META_AR?META_AR.content:"",en:"A mud-brick guesthouse in Misfat Al Abriyeen, Al Hamra, Oman. Heritage rooms over the palm oasis, booked on WhatsApp."};
+function swap(str,map){var m=str.match(/^(\s*)([\s\S]*?)(\s*)$/);var k=m[2];return map.hasOwnProperty(k)?m[1]+map[k]+m[3]:null}
+function translate(root){
+  var maps=en()?[EN,SVG_EN]:[AR,SVG_AR];
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,v;
+  while((n=w.nextNode())){
+    if(n.parentNode.closest&&n.parentNode.closest("#gate,#cards,#bkRooms,#bkExtras,script,style")) continue;
+    var inSvg=n.parentNode.namespaceURI==="http://www.w3.org/2000/svg";
+    v=swap(n.nodeValue,inSvg?maps[1]:maps[0]); if(v===null&&inSvg) v=swap(n.nodeValue,maps[0]);
+    if(v!==null) n.nodeValue=v;
+  }
+  [].forEach.call(root.querySelectorAll("[alt],[aria-label],[placeholder]"),function(el){
+    if(el.closest("#gate,#cards")) return;
+    ["alt","aria-label","placeholder"].forEach(function(a){var t=el.getAttribute(a);if(t==null)return;var v=swap(t,maps[0]);if(v!==null)el.setAttribute(a,v)});
+  });
+}
+function setLang(l){
+  if(l!=="en") l="ar";
+  var changed=l!==LANG; LANG=l;
+  site.dir=l==="en"?"ltr":"rtl"; site.lang=l; document.documentElement.lang=l; document.documentElement.dir=site.dir;
+  document.title=l==="en"?"Bait Falaj Al Misfah":"بيت فلج المسفاة";
+  if(META_AR) META_AR.content=DESC[l];
+  var t=$("langT"); t.textContent=l==="en"?"العربية":"English"; t.lang=l==="en"?"ar":"en";
+  if(changed){ translate(site); var wasIn=reduce||!("IntersectionObserver" in window)||!!document.querySelector(".rc.in"); buildCards(wasIn); if(!wasIn) [].forEach.call(document.querySelectorAll(".rc.rv"),function(el){io.observe(el)}); buildOpts(); }
+  setVisit(); render();
+  [].forEach.call(document.querySelectorAll("[data-copy]"),function(b){b.textContent=en()?"Copy":"نسخ"});
+  try{localStorage.setItem("misfat-lang",l)}catch(e){}
+}
+$("langT").addEventListener("click",function(){setLang(en()?"ar":"en")});
+function closeGate(){
+  gate.classList.add("out"); document.documentElement.classList.remove("gate-open");
+  setTimeout(function(){gate.hidden=true},reduce?0:460);
+}
+gate.hidden=false; document.documentElement.classList.add("gate-open");
+[].forEach.call(gate.querySelectorAll("[data-lang]"),function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);closeGate()})});
+var last=null; try{last=localStorage.getItem("misfat-lang")}catch(e){}
+setTimeout(function(){var b=gate.querySelector('[data-lang="'+(last||"ar")+'"]'); if(b) b.focus({preventScroll:true})},50);
+gate.addEventListener("keydown",function(e){if(e.key==="Tab"){var bs=gate.querySelectorAll("[data-lang]");if(e.shiftKey&&document.activeElement===bs[0]){e.preventDefault();bs[1].focus()}else if(!e.shiftKey&&document.activeElement===bs[1]){e.preventDefault();bs[0].focus()}}});
 
 /* ================= open WhatsApp app directly on the real site ================= */
 var isPhone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
