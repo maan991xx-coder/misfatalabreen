@@ -184,8 +184,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cb .addr{display:flex;flex-direction:column;gap:12px;font-size:var(--s-body);position:relative;padding-top:8px}
 .cb .addr a{text-decoration:none}
 .cb .addr a:hover{text-decoration:underline}
-.stamp{position:absolute;top:-30px;inset-inline-end:0;width:92px;padding:6px;background:#fff;transform:rotate(3deg)}
-.stamp img{aspect-ratio:3/4;object-fit:cover;width:100%}
 .imprint{margin-top:56px;text-align:center;font-size:var(--s-sm);color:var(--field-muted)}
 
 /* ---------- booking sheet (the live thing) ---------- */
@@ -253,7 +251,6 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
   .legs{grid-template-columns:1fr}
   .way .info{grid-template-columns:1fr}
   .cb{grid-template-columns:1fr;gap:28px}
-  .stamp{width:68px;top:-46px}
 }
 @media (max-width:420px){.row2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
@@ -401,7 +398,6 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
         <p>تعال قبل الغروب بساعة، اشرب القهوة على السطح، وشوف الضو يطلع على الجبل من نفس المكان بكرة الصبح.</p>
       </div>
       <div class="addr">
-        <div class="stamp"><img src="img/details_02.jpg" alt="" loading="lazy" width="1800" height="1200"></div>
         <a href="#" id="waFoot" target="_blank" rel="noopener">واتساب: <bdi class="num">+968 9000 0000</bdi></a>
         <span>هاتف: <bdi class="num">+968 9000 0000</bdi></span>
         <span>مسفاة العبريين، الحمراء</span>
