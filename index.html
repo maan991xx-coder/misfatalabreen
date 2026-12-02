@@ -735,11 +735,8 @@ function paint(img,a){
 }
 /* blend the two frames either side of the scroll position, so slow scrolling glides instead of stepping */
 function draw(){
-  var i0=Math.floor(want), fr=want-i0, f0=nearest(i0); if(!f0) return;
-  var f1=(fr>.02&&frames[i0+1]&&frames[i0+1].ok)?frames[i0+1]:null;
-  var key=f0.idx+(f1?Math.round(fr*20)/20:0);
-  if(key===cur) return; cur=key;
-  paint(f0.img,1); if(f1) paint(f1.img,fr);
+  var f=nearest(want); if(!f||f.idx===cur) return; cur=f.idx;
+  paint(f.img,1);
   $("poster").style.visibility="hidden";
 }
 var queue=[], busy=0, MAXC=4;
@@ -779,7 +776,7 @@ function onScroll(){
   requestAnimationFrame(function(){
     ticking=false;
     var p=progress();
-    want=p*(N-1); draw();
+    want=Math.round(p*(N-1)); draw();
     cue.style.opacity=p>.04?0:1;
     door.classList.toggle("on",p>.9);
     facts(p);
