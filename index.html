@@ -406,6 +406,12 @@ html.lb-open{overflow:hidden}
 .lb.on .lc{opacity:.9}
 @media (prefers-reduced-motion:reduce){.fact,.lb{transition:none}}
 
+/* way: illustrated walk beside the photo map */
+.mapbox.walk{margin:0;background:#f4ecdf;color:#3B2420}
+.mapbox.walk img{display:block;width:100%;height:auto}
+.mapbox.walk figcaption{padding:10px 16px 14px;font-size:var(--s-sm)}
+@media (min-width:1101px){.maps{grid-template-columns:1.3fr 1fr;align-items:start}}
+
 </style>
 
 <div dir="rtl" lang="ar" id="site">
@@ -527,6 +533,7 @@ html.lb-open{overflow:hidden}
           </g>
         </svg>
       </div>
+      <figure class="mapbox walk rv" style="--d:160ms"><img src="img/w/walk.webp" alt="رسم للقرية يوضح طريق المشي من موقف السيارات بين البيوت إلى باب النزل" data-en-alt="Illustrated map of the walk from the car park between the houses to the inn's door" loading="lazy" width="1440" height="995"><figcaption data-en="From the car park to our door: 3 minutes on foot.">من الموقف إلى باب النزل: 3 دقائق مشي.</figcaption></figure>
     </div>
     <div class="info">
       <div class="vcard rv">
@@ -641,7 +648,7 @@ var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 /* ================= CONTENT ================= */
 var WA="96891104466";
 var ROOMS=[
-  {id:"one",price:35,cap:1,img:"one",n:3,ar:{name:"غرفة لشخص واحد",bed:"سرير واحد، لضيف واحد",desc:"غرفة هادئة لضيف واحد."},en:{name:"Single room",bed:"One bed, for one guest",desc:"A quiet room for one guest."}},
+  {id:"one",price:35,cap:1,img:"one",n:1,ar:{name:"غرفة لشخص واحد",bed:"سرير واحد، لضيف واحد",desc:"غرفة هادئة لضيف واحد."},en:{name:"Single room",bed:"One bed, for one guest",desc:"A quiet room for one guest."}},
   {id:"dbl",price:45,cap:2,img:"dbl",n:7,ar:{name:"غرفة سرير مزدوج",bed:"سرير مزدوج، حتى ضيفين",desc:"نوافذ خشب منقوشة وسجاد تقليدي."},en:{name:"Double room",bed:"Double bed, up to 2 guests",desc:"Carved wooden windows and traditional rugs."}},
   {id:"sgl",price:45,cap:2,img:"sgl",n:4,ar:{name:"غرفة سريرين مفردين",bed:"سريرين مفردين، حتى ضيفين",desc:"جدران طين منحوتة وكوّات مقوّسة."},en:{name:"Twin room",bed:"Two single beds, up to 2 guests",desc:"Sculpted mud walls and arched niches."}},
   {id:"fam",tiers:{3:65,4:75,5:90},cap:5,img:"fam",n:3,ar:{name:"غرفة عائلية",bed:"3 إلى 5 أسرّة، حتى 5 ضيوف",desc:"للعائلة أو الأصحاب، بنوافذ على الجبال."},en:{name:"Family room",bed:"3 to 5 beds, up to 5 guests",desc:"For family or friends, with windows on the mountains."}},
@@ -652,10 +659,13 @@ var FACTS=[
   {ar:["الموقع","مسفاة العبريين قرية جبلية في ولاية الحمراء، على سفوح جبل شمس."],en:["Where","Misfat Al Abriyeen is a mountain village in Al Hamra, on the slopes of Jebel Shams."]},
   {ar:["الارتفاع","على ارتفاع يقارب ألف متر فوق سطح البحر، والجو فيها ألطف من السهل تحتها."],en:["Altitude","About 1,000 m above sea level, so the air is cooler than the plain below."]},
   {ar:["الاسم","سُمّيت على قبيلة العبريين اللي سكنتها من زمان."],en:["The name","It is named after the Al Abri tribe, who have lived here for centuries."]},
-  {ar:["البيوت","بيوتها من الحجر والطين، مبنية فوق الصخر ومتلاصقة على حافة الوادي."],en:["The houses","Stone and mud houses, built on the bare rock and packed together on the edge of the wadi."]},
+  {ar:["البيوت","بُنيت البيوت فوق الصخر عشان تبقى الأرض الخصبة للزراعة، ومتلاصقة على حافة الوادي."],en:["The houses","The houses were built on bare rock to leave the fertile land for farming, packed together on the edge of the wadi."]},
+  {ar:["الأبراج","على أطراف القرية أبراج مراقبة قديمة كانت تحرس المزارع والطريق."],en:["The towers","Old watchtowers on the edge of the village once guarded the farms and the path."]},
   {ar:["الفلج","الفلج يسقي مزارعها المدرّجة: نخيل وموز وفواكه موسمية."],en:["The falaj","A falaj waters the terraced gardens: date palms, bananas and seasonal fruit."]},
+  {ar:["الماي بالدور","من زمان، ماي الفلج يتوزع بالدور: بظل الشمس في النهار، وبالنجوم في الليل."],en:["Water in turns","For generations, falaj water was shared in turns, timed by the sun's shadow by day and the stars by night."]},
+  {ar:["الأفلاج","نظام الأفلاج في عُمان عمره أكثر من ألف سنة، ومسجّل في قائمة اليونسكو للتراث العالمي."],en:["The aflaj","Oman's falaj system is more than a thousand years old and is on UNESCO's World Heritage List."]},
   {ar:["الأزقة","أزقتها ضيقة ومظللة، ما تدخلها السيارات."],en:["The lanes","Its lanes are narrow and shaded, and no cars go in."]},
-  {ar:["النزل","نزل المسفاة للضيافة: بيت طين قديم صار نزلًا، فيه 28 غرفة ومتحف لحياة أهل القرية زمان."],en:["The inn","Al Misfah Hospitality Inn: an old mud house turned inn, with 28 rooms and a museum of village life."]}
+  {ar:["أول نزل","نزل المسفاة للضيافة أول نزل في مسفاة العبريين: بيت طين قديم صار نزلًا، فيه 28 غرفة ومتحف لحياة أهل القرية زمان."],en:["The first inn","Al Misfah Hospitality Inn was the first inn in Misfat Al Abriyeen: an old mud house turned inn, with 28 rooms and a museum of village life."]}
 ];
 var ACTS=[
   {ar:["داخل المسفاة","على بعد خطوات من النزل"],en:["In Misfat","A few steps from the inn"],items:[
@@ -664,7 +674,7 @@ var ACTS=[
     {img:"moon",ar:["مشي تحت البدر","1.5 ساعة · 25 ر.ع للمجموعة","مشي هادئ في ليالي البدر بين الأزقة والمزارع."],en:["Full moon walk","1.5 h · 25 OMR per group","A quiet walk on full-moon nights through the lanes and gardens."]}]},
   {ar:["جبال المسفاة","مسارات تبدأ من القرية"],en:["The hills around Misfat","Trails that start in the village"],items:[
     {img:"loop",ar:["مسار نصف يوم حول المسفاة","5 ساعات · 50 ر.ع للمجموعة","مسار دائري في الجبال المحيطة بإطلالات على القرية والوادي."],en:["Half-day loop hike","5 h · 50 OMR per group","A loop through the surrounding hills with views over the village and the wadi."]},
-    {img:"",ar:["مسار W9 إلى شرفة العلمين","يوم كامل، 7 ساعات · 85 ر.ع للمجموعة، بدون التوصيل","مسار جبلي طويل يصعد من المسفاة إلى شرفة العلمين."],en:["W9 to Sharfat Al Alamayn","Full day, 7 h · 85 OMR per group, transfer not included","A long mountain trail climbing from Misfat to Sharfat Al Alamayn."]},
+    {img:"w9",ar:["مسار W9 إلى شرفة العلمين","يوم كامل، 7 ساعات · 85 ر.ع للمجموعة، بدون التوصيل","مسار جبلي طويل يصعد من المسفاة إلى شرفة العلمين."],en:["W9 to Sharfat Al Alamayn","Full day, 7 h · 85 OMR per group, transfer not included","A long mountain trail climbing from Misfat to Sharfat Al Alamayn."]},
     {img:"donkey",ar:["يومين مع الحمير","240 ر.ع لشخصين، شامل الأكل والتخييم والتوصيل","رحلة مشي ليومين والحمير تحمل الأغراض، مع مبيت في الجبل."],en:["Two days with donkeys","240 OMR for 2, food, camping and transfer included","Two days on foot while donkeys carry the gear, with a night camping in the mountains."]},
     {img:"ridge",ar:["مشي على حافة شرفة العلمين","85 ر.ع من 1 إلى 4 أشخاص، شامل التوصيل","مشي على الحافة والأودية تحتك."],en:["Sharfat Al Alamayn ridge walk","85 OMR for 1 to 4, transfer included","Walk the ridge with the wadis far below."]}]},
   {ar:["الحمراء","البلدة تحت الجبل"],en:["Al Hamra","The town below the mountain"],items:[
@@ -680,7 +690,7 @@ var ACTS=[
     {img:"akhdar",ar:["مشي بين قرى الجبل الأخضر","3 ساعات · 50 ر.ع للمجموعة","بين قرى المدرجات ومزارع الورد والرمان."],en:["Jebel Akhdar village walk","3 h · 50 OMR per group","Between terraced villages, rose gardens and pomegranate groves."]},
     {img:"sarab",ar:["قرية سراب","4 ساعات · 65 ر.ع للمجموعة، بدون التوصيل","مشي إلى قرية جبلية بعيدة وهادئة."],en:["Sarab village","4 h · 65 OMR per group, transfer not included","A walk to a quiet, remote mountain village."]}]}
 ];
-var MUSEUM=[1,2,3,4,5,6,7,8];
+var MUSEUM=[0,1,2,3,4,5,6,7,8];
 
 /* ================= helpers ================= */
 var LANG="ar";
