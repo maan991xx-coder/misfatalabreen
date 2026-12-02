@@ -145,15 +145,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ac figcaption{display:flex;justify-content:space-between;gap:12px;padding:14px 16px 16px}
 .ac figcaption b{font-size:var(--s-body)}
 .ac figcaption span{color:var(--muted);font-size:var(--s-sm)}
-.shoot{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:28px}
-.shoot p{max-width:60ch}
-.shoot span{color:var(--muted);font-size:var(--s-sm)}
 
 /* ---------- 7. prices like a menu ---------- */
 .prices{padding-top:var(--gap-sec)}
 .prices .grid{display:grid;grid-template-columns:3fr 1fr 8fr;align-items:start}
 .prices h2{font-size:var(--s-lg)}
-.prices .side img{width:72%;aspect-ratio:4/5;object-fit:cover;margin-top:32px}
+.prices .side img{width:72%;height:auto;aspect-ratio:4/5;object-fit:cover;margin-top:32px}
 .prices .side p{margin-top:20px;color:var(--muted);font-size:var(--s-sm);max-width:28ch}
 .menu{grid-column:3;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
 .menu h3{font-size:var(--s-md);font-weight:500;margin:0 0 20px}
@@ -364,10 +361,6 @@ dialog.book[open]{animation:sheet .45s cubic-bezier(.2,.8,.2,1)}
     <h2 class="rv">المسفاة من فوق</h2>
   </div>
   <div class="pad wide solo rv"><figure class="ac"><div class="m"><img src="img/aerial.jpg" alt="بيوت المسفاة المتراصة والبرج الدائري وبستان النخيل" loading="lazy" width="1800" height="1350"></div><figcaption><b>البيوت فوق بستان النخيل</b><span>صورة بالدرون</span></figcaption></figure></div>
-  <div class="pad wide shoot">
-    <p class="rv">نصوّر رحلتك بنفس الطريقة: جلسة تصوير لكم في البيت والأزقة مع لقطات درون، وتستلمون الصور ومقطع قصير.</p>
-    <button class="btn sm" type="button" data-book data-extra="shoot">أضفها لحجزك</button><span>من 25 ر.ع</span>
-  </div>
 </section>
 
 <!-- 7. PRICES like a menu -->
@@ -494,8 +487,7 @@ var ROOMS=[
 ];
 var EXTRAS=[
   {id:"dinner",name:"عشاء عماني على السطح",price:6,per:"pp",note:"لكل شخص"},
-  {id:"bed",name:"سرير إضافي",price:5,per:"night",note:"لكل ليلة"},
-  {id:"shoot",name:"جلسة تصوير ودرون لرحلتك",price:25,per:"once",note:"صور معدّلة ومقطع قصير"}
+  {id:"bed",name:"سرير إضافي",price:5,per:"night",note:"لكل ليلة"}
 ];
 var omr=function(n){return n.toLocaleString("en-US",{maximumFractionDigits:3})+" ر.ع"};
 var wa=function(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)};
