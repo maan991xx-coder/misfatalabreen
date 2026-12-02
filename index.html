@@ -979,6 +979,46 @@ function qDetail(r,q){
   else per=(q.rooms>1?roomsWord(q.rooms)+" · ":"")+omr(q.night)+(en()?" a night":" لليلة");
   return per;
 }
+/* the WhatsApp booking request, laid out like a receipt */
+function invoice(r,q,n,name){
+  var L="━━━━━━━━━━━━━━━━", E=en(), t=tx(r), out=[];
+  var rate=r.tiers?omr(q.night):(q.rooms>1?q.rooms+" × "+omr(q.night/q.rooms)+" = "+omr(q.night):omr(q.night));
+  var beds=r.tiers?(E?" ("+q.beds.join(" + ")+" beds)":" ("+q.beds.join(" + ")+" أسرّة)"):"";
+  if(E){
+    out=["🏡 *Al Misfah Hospitality Inn*","📍 Misfat Al Abriyeen · Al Hamra, Oman",L,"🧾 *Booking request*",L,"",
+      "👤 *Guest:* "+(name||"—"),"",
+      "📅 *Check-in:* "+fmtDate(P.in)+" · from 2 PM",
+      "📅 *Check-out:* "+fmtDate(P.out)+" · before 12 noon",
+      "🌙 *Stay:* "+nightsWord(n),"",
+      "👨‍👩‍👧 *Guests*","   • Adults: "+P.a];
+    if(P.k) out.push("   • Children 5+: "+P.k);
+    if(P.i) out.push("   • Under 5: "+P.i+" (free)");
+    out=out.concat(["","🛏️ *Room:* "+t.name+(q.rooms>1?" × "+q.rooms:"")+beds,
+      "💵 *Per night:* "+rate,
+      "🧮 "+omr(q.night)+" × "+nightsWord(n),"",
+      "✨ *Included every night*","   🍽️ Dinner buffet","   ☕ Breakfast buffet","   🏛️ Misfat Al Abriyeen museum visit","   🧳 Staff carry your bags from the car park","",
+      L,"💰 *TOTAL: "+omr(q.total)+"*",L,"",
+      "💳 Cash, bank transfer or card","✅ A deposit confirms the booking","↩️ Free cancellation up to 3 days before arrival","",
+      "Please confirm availability. Thank you 🌿"]);
+  } else {
+    out=["🏡 *نزل المسفاة للضيافة*","📍 مسفاة العبريين · الحمراء، عُمان",L,"🧾 *طلب حجز*",L,"",
+      "👤 *الاسم:* "+(name||"—"),"",
+      "📅 *الوصول:* "+fmtDate(P.in)+" · من 2 الظهر",
+      "📅 *المغادرة:* "+fmtDate(P.out)+" · قبل 12 الظهر",
+      "🌙 *المدة:* "+nightsWord(n),"",
+      "👨‍👩‍👧 *الضيوف*","   • بالغين: "+P.a];
+    if(P.k) out.push("   • أطفال من 5 سنوات: "+P.k);
+    if(P.i) out.push("   • تحت 5 سنوات: "+P.i+" (مجانًا)");
+    out=out.concat(["","🛏️ *الغرفة:* "+t.name+(q.rooms>1?" × "+q.rooms:"")+beds,
+      "💵 *سعر الليلة:* "+rate,
+      "🧮 "+omr(q.night)+" × "+nightsWord(n),"",
+      "✨ *مشمول كل ليلة*","   🍽️ بوفيه العشاء","   ☕ بوفيه الإفطار","   🏛️ زيارة متحف مسفاة العبريين","   🧳 الموظفين يشيلون الشنط من الموقف","",
+      L,"💰 *الإجمالي: "+omr(q.total)+"*",L,"",
+      "💳 الدفع كاش أو تحويل أو بطاقة","✅ العربون يؤكد الحجز","↩️ الإلغاء مجاني قبل الوصول بـ 3 أيام","",
+      "أرجو تأكيد التوفر، وشكرًا 🌿"]);
+  }
+  return out.join("\n");
+}
 var dlg=$("book"), st={room:"dbl"};
 function buildOpts(){
   $("bkRooms").innerHTML=ROOMS.map(function(r){return '<label class="opt"><input type="radio" name="bkRoom" value="'+r.id+'"><span class="o">'+tx(r).name+'<small>'+tx(r).bed+'</small><small class="q" data-q="'+r.id+'"></small></span><span class="tt"><b class="num" data-t="'+r.id+'"></b><small data-n></small></span></label>'}).join("");
@@ -995,23 +1035,7 @@ function render(){
   var r=room(), q=quote(r);
   $("bkTotal").textContent=omr(q.total);
   $("bkSum").textContent=tx(r).name+(q.rooms>1?" × "+q.rooms:"")+" · "+nightsWord(n);
-  var name=$("bkName").value.trim(), msg;
-  if(en()) msg="Hello, I'd like to book at Al Misfah Hospitality Inn:\n"+
-    "- Room: "+tx(r).name+(q.rooms>1?" ("+roomsWord(q.rooms)+")":"")+"\n"+
-    "- Check-in: "+fmtDate(P.in)+"\n"+
-    "- Check-out: "+fmtDate(P.out)+"\n"+
-    "- Stay: "+nightsWord(n)+"\n"+
-    "- Adults: "+P.a+(P.k?", children 5+: "+P.k:"")+(P.i?", under 5: "+P.i:"")+"\n"+
-    "- Total: "+omr(q.total)+" (dinner, breakfast and museum visit included)\n"+
-    (name?"Name: "+name:"");
-  else msg="السلام عليكم، أبغى أحجز في نزل المسفاة للضيافة:\n"+
-    "- الغرفة: "+tx(r).name+(q.rooms>1?" ("+roomsWord(q.rooms)+")":"")+"\n"+
-    "- الوصول: "+fmtDate(P.in)+"\n"+
-    "- المغادرة: "+fmtDate(P.out)+"\n"+
-    "- المدة: "+nightsWord(n)+"\n"+
-    "- بالغين: "+P.a+(P.k?"، أطفال من 5 سنوات: "+P.k:"")+(P.i?"، تحت 5 سنوات: "+P.i:"")+"\n"+
-    "- الإجمالي: "+omr(q.total)+" (شامل العشاء والإفطار وزيارة المتحف)\n"+
-    (name?"الاسم: "+name:"");
+  var name=$("bkName").value.trim(), msg=invoice(r,q,n,name);
   $("bkSend").href=wa(msg.trim());
 }
 function openBook(o){
