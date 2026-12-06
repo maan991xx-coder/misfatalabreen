@@ -1,0 +1,36 @@
+SKIPPED overview sheet: 00_نظرة سريعة - الدفعة الثانية.jpg
+SKIPPED overview sheet: 00_نظرة سريعة.jpg
+ai_Shufh_Bathroom_01_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Bathroom_01_AI.jpg
+ai_Shufh_Details_01_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Details_01_AI.jpg
+ai_Shufh_Details_02_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Details_02_AI.jpg
+ai_Shufh_Details_03_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Details_03_AI.jpg
+ai_Shufh_Details_04_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Details_04_AI.jpg
+ai_Shufh_Double_01_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Double_01_AI.jpg
+ai_Shufh_Double_02_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Double_02_AI.jpg
+ai_Shufh_Double_03_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Double_03_AI.jpg
+ai_Shufh_Double_04_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Double_04_AI.jpg
+ai_Shufh_Entrance_03_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Entrance_03_AI.jpg
+ai_Shufh_Entrance_05_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Entrance_05_AI.jpg
+ai_Shufh_Family_01_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Family_01_AI.jpg
+ai_Shufh_Family_02_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Family_02_AI.jpg
+ai_Shufh_Family_03_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Family_03_AI.jpg
+ai_Shufh_Family_04_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Family_04_AI.jpg
+ai_Shufh_Heritage_01_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Heritage_01_AI.jpg
+ai_Shufh_Heritage_02_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Heritage_02_AI.jpg
+ai_Shufh_Heritage_04_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Heritage_04_AI.jpg
+ai_Shufh_Heritage_05_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Heritage_05_AI.jpg
+ai_Shufh_Misfat_025_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Misfat_025_AI.jpg
+ai_Shufh_Terrace-View_01_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Terrace-View_01_AI.jpg
+ai_Shufh_Terrace-View_02_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Terrace-View_02_AI.jpg
+ai_Shufh_Terrace-View_03_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Terrace-View_03_AI.jpg
+ai_Shufh_Terrace-View_04_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Terrace-View_04_AI.jpg
+ai_Shufh_Terrace-View_05_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Terrace-View_05_AI.jpg
+ai_Shufh_Twin_01_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Twin_01_AI.jpg
+ai_Shufh_Twin_02_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Twin_02_AI.jpg
+ai_Shufh_Twin_03_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Twin_03_AI.jpg
+ai_Shufh_Twin_04_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_Twin_04_AI.jpg
+ai_Shufh_View-Balcony_01_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_View-Balcony_01_AI.jpg
+ai_Shufh_View-Balcony_02_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_View-Balcony_02_AI.jpg
+ai_Shufh_View-Balcony_03_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_View-Balcony_03_AI.jpg
+ai_Shufh_View-Balcony_04_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_View-Balcony_04_AI.jpg
+ai_Shufh_View-Balcony_05_AI.jpg  <-  المخرجات/04 محسنة بالذكاء الاصطناعي/Shufh_View-Balcony_05_AI.jpg
